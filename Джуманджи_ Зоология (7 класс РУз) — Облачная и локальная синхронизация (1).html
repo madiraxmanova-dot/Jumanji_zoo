@@ -1,0 +1,2417 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Джуманджи: Зоология — 7 класс (Учебник РУз 2018)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --wood-dark: #1f1109;
+      --wood-mid: #381e11;
+      --gold: #eab308;
+      --parchment: #f5e8c7;
+      --emerald: #10b981;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #07120c;
+      background-image:
+        radial-gradient(circle at 50% 25%, rgba(16, 185, 129, 0.16) 0%, transparent 60%),
+        radial-gradient(circle at 15% 85%, rgba(234, 179, 8, 0.1) 0%, transparent 50%),
+        linear-gradient(180deg, #06100b 0%, #0d2117 50%, #06100b 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-jumanji { font-family: 'Cinzel Decorative', serif; }
+    .font-ancient { font-family: 'Cormorant Garamond', serif; }
+
+    .wood-panel {
+      background: linear-gradient(145deg, #3a1f12 0%, #24120a 55%, #190c06 100%);
+      border: 2px solid #966f2b;
+      box-shadow:
+        0 12px 32px rgba(0, 0, 0, 0.72),
+        inset 0 1px 0 rgba(253, 224, 71, 0.28),
+        inset 0 0 24px rgba(0, 0, 0, 0.65);
+    }
+
+    .parchment-card {
+      background: linear-gradient(135deg, #f8eed3 0%, #ebd8ae 50%, #dec48e 100%);
+      color: #29160b;
+      border: 2px solid #8c6223;
+      box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.55),
+        inset 0 0 30px rgba(139, 90, 43, 0.22);
+    }
+
+    .jumanji-gem {
+      background: radial-gradient(circle at 35% 30%, #a7f3d0 0%, #10b981 40%, #047857 80%, #022c22 100%);
+      box-shadow: 0 0 25px #10b981, 0 0 50px rgba(16, 185, 129, 0.6), inset 0 2px 6px rgba(255, 255, 255, 0.8);
+      animation: gemPulse 3s infinite ease-in-out;
+    }
+
+    @keyframes gemPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 20px #10b981, 0 0 42px rgba(16, 185, 129, 0.55); }
+      50% { transform: scale(1.06); box-shadow: 0 0 34px #34d399, 0 0 68px rgba(52, 211, 153, 0.85); }
+    }
+
+    .btn-gold {
+      background: linear-gradient(180deg, #facc15 0%, #ca8a04 100%);
+      color: #1c1006;
+      border: 1px solid #fef08a;
+      box-shadow: 0 4px 12px rgba(202, 138, 4, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      transition: all 0.18s ease;
+    }
+    .btn-gold:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.07); }
+    .btn-gold:active:not(:disabled) { transform: translateY(1px); }
+    .btn-gold:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-emerald {
+      background: linear-gradient(180deg, #10b981 0%, #047857 100%);
+      color: #ffffff;
+      border: 1px solid #6ee7b7;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4);
+      transition: all 0.18s ease;
+    }
+    .btn-emerald:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.09); }
+    .btn-emerald:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-card { animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    .token-badge { transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #140b06; }
+    ::-webkit-scrollbar-thumb { background: #785522; border-radius: 9999px; }
+  </style>
+</head>
+<body class="selection:bg-amber-500 selection:text-stone-950">
+
+  <!-- Уведомление-тост (вместо alert) -->
+  <div id="toast-banner" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-2xl border-2 border-amber-400 bg-stone-950/95 px-4 py-3 text-amber-100 shadow-2xl transition-all">
+    <div class="flex items-center gap-3">
+      <span id="toast-icon" class="text-xl">🌿</span>
+      <span id="toast-text" class="text-sm font-semibold">Уведомление</span>
+    </div>
+  </div>
+
+  <!-- Модальное окно подтверждения сброса -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+    <div class="wood-panel w-full max-w-md rounded-3xl p-6 text-center">
+      <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-amber-500/20 text-2xl">⚠️</div>
+      <h3 class="font-jumanji text-xl text-amber-300">Перезапустить партию?</h3>
+      <p class="mt-2 text-sm text-stone-300">Все баллы, позиции фишек и ответы учеников в этой комнате обнулятся, но подключённые игроки останутся в своих слотах.</p>
+      <div class="mt-6 flex justify-center gap-3">
+        <button id="cancel-reset-btn" class="rounded-xl border border-stone-600 bg-stone-800 px-4 py-2.5 text-sm font-semibold text-stone-200 hover:bg-stone-700">Отмена</button>
+        <button id="confirm-reset-btn" class="rounded-xl bg-red-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-red-500">Сбросить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ВЕРХНЯЯ ШАПКА -->
+  <header class="sticky top-0 z-40 wood-panel border-x-0 border-t-0 px-4 py-2.5">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="jumanji-gem flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-amber-300">
+          <span class="text-xs font-black text-emerald-950">7КЛ</span>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-jumanji text-base sm:text-xl tracking-wider text-amber-300 leading-tight">ДЖУМАНДЖИ: ЗООЛОГИЯ</h1>
+            <span id="role-pill" class="hidden rounded-md px-2 py-0.5 text-[10px] font-black uppercase tracking-wider"></span>
+          </div>
+          <p class="text-[11px] text-amber-200/75">Учебник 7 класса РУз (2018) • От Простейших до Рыб</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <span id="sync-status-pill" class="flex items-center gap-1.5 rounded-full border border-amber-500/40 bg-amber-950/80 px-3 py-1 text-[11px] text-amber-200">
+          <span id="sync-dot" class="h-2 w-2 rounded-full bg-amber-400 animate-pulse"></span>
+          <span id="sync-status-text">Проверка режима...</span>
+        </span>
+
+        <button id="sound-toggle-btn" class="rounded-xl border border-amber-500/40 bg-amber-950/70 px-3 py-1.5 text-xs font-semibold text-amber-200 hover:bg-amber-900/70" title="Звуки барабанов Джуманджи">
+          🔊 Звук
+        </button>
+
+        <button id="switch-mode-btn" class="hidden rounded-xl border border-stone-600 bg-stone-900/90 px-3 py-1.5 text-xs font-semibold text-stone-300 hover:bg-stone-800">
+          ↩ На главную
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl px-4 py-6">
+
+    <!-- ===================================================================== -->
+    <!-- ЭКРАН 0: СТАРТОВЫЙ ПОРТАЛ (СОЗДАНИЕ КОМНАТЫ ИЛИ ВХОД ПО КОДУ)         -->
+    <!-- ===================================================================== -->
+    <section id="portal-screen" class="mx-auto max-w-4xl animate-card">
+      <div class="wood-panel rounded-3xl p-6 sm:p-10">
+        <div class="text-center">
+          <div class="jumanji-gem mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full border-2 border-amber-200 text-3xl">🧭</div>
+          <h2 class="font-jumanji text-2xl sm:text-4xl text-amber-300 drop-shadow">Джуманджи: Зоология</h2>
+          <p class="mx-auto mt-3 max-w-2xl text-sm sm:text-base text-stone-300">
+            Интерактивная викторина по зоологии 7 класса (Учебник Республики Узбекистан, 2018). Выберите роль Ведущего или Ученика.
+          </p>
+        </div>
+
+        <div class="mt-8 grid gap-6 md:grid-cols-2">
+          <!-- Блок 1: Я Ведущий -->
+          <div class="parchment-card flex flex-col justify-between rounded-2xl p-6">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="rounded-lg bg-amber-900 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-amber-100">Панель Ведущего</span>
+                <span class="text-2xl">👑</span>
+              </div>
+              <h3 class="font-ancient mt-3 text-2xl font-bold text-stone-900">Я Ведущий (Создать игру)</h3>
+              <p class="mt-1.5 text-sm text-stone-700">
+                Создайте комнату, получите 4-значный код и ссылки для 3 учеников, управляйте 6 раундами и следите за фишками на карте.
+              </p>
+
+              <div class="mt-4">
+                <label class="block text-xs font-bold uppercase text-stone-700">Имена 3 участников по умолчанию:</label>
+                <div class="mt-1.5 grid grid-cols-1 gap-2 sm:grid-cols-3">
+                  <input id="init-p1" type="text" value="Ученик 1" class="rounded-lg border border-amber-800/50 bg-white/90 px-2.5 py-1.5 text-xs font-bold text-stone-900" />
+                  <input id="init-p2" type="text" value="Ученик 2" class="rounded-lg border border-amber-800/50 bg-white/90 px-2.5 py-1.5 text-xs font-bold text-stone-900" />
+                  <input id="init-p3" type="text" value="Ученик 3" class="rounded-lg border border-amber-800/50 bg-white/90 px-2.5 py-1.5 text-xs font-bold text-stone-900" />
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 space-y-2.5">
+              <button id="create-host-room-btn" class="btn-gold w-full rounded-xl py-3.5 text-base font-extrabold shadow-lg">
+                🎲 Создать комнату Ведущего
+              </button>
+              <div class="flex items-center gap-2 pt-1">
+                <input id="host-rejoin-code" type="text" maxlength="4" inputmode="numeric" placeholder="Код (если вернуться в комнату)" class="w-full rounded-lg border border-amber-800/40 bg-white/85 px-3 py-2 text-xs font-bold uppercase tracking-widest text-stone-900" />
+                <button id="host-rejoin-btn" class="shrink-0 rounded-lg bg-stone-800 px-3.5 py-2 text-xs font-bold text-amber-200 hover:bg-stone-700">Войти</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Блок 2: Я Ученик (Быстрое подключение по коду 4 цифры) -->
+          <div class="parchment-card flex flex-col justify-between rounded-2xl p-6">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="rounded-lg bg-emerald-900 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-emerald-100">Панель Участника</span>
+                <span class="text-2xl">🦏</span>
+              </div>
+              <h3 class="font-ancient mt-3 text-2xl font-bold text-stone-900">Я Ученик (Войти по коду)</h3>
+              <p class="mt-1.5 text-sm text-stone-700">
+                Введите 4-значный код комнаты от Ведущего, выберите свободную фишку и укажите своё имя.
+              </p>
+
+              <div class="mt-4 space-y-3">
+                <div>
+                  <label class="block text-xs font-bold uppercase text-stone-700">Код комнаты (4 цифры):</label>
+                  <input id="portal-player-code" type="text" maxlength="4" inputmode="numeric" placeholder="0000" class="mt-1 w-full rounded-xl border-2 border-amber-800/60 bg-white px-3 py-2 text-center font-jumanji text-2xl tracking-[0.35em] text-stone-900 uppercase focus:border-emerald-700 focus:outline-none" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold uppercase text-stone-700">Выберите вашу фишку:</label>
+                  <div class="mt-1.5 grid grid-cols-3 gap-2" id="portal-slot-grid">
+                    <button type="button" data-slot="0" class="portal-slot-btn rounded-xl border-2 border-emerald-700 bg-emerald-100 p-2 text-center transition">
+                      <div class="text-xl">🦏</div>
+                      <div class="text-xs font-extrabold text-stone-900">Участник 1</div>
+                    </button>
+                    <button type="button" data-slot="1" class="portal-slot-btn rounded-xl border-2 border-amber-800/40 bg-white/80 p-2 text-center transition">
+                      <div class="text-xl">🐆</div>
+                      <div class="text-xs font-extrabold text-stone-900">Участник 2</div>
+                    </button>
+                    <button type="button" data-slot="2" class="portal-slot-btn rounded-xl border-2 border-amber-800/40 bg-white/80 p-2 text-center transition">
+                      <div class="text-xl">🐊</div>
+                      <div class="text-xs font-extrabold text-stone-900">Участник 3</div>
+                    </button>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold uppercase text-stone-700">Ваше имя:</label>
+                  <input id="portal-player-name" type="text" placeholder="Введите ваше имя" class="mt-1 w-full rounded-lg border border-amber-800/50 bg-white/90 px-3 py-2 text-sm font-semibold text-stone-900" />
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6">
+              <button id="portal-join-player-btn" class="btn-emerald w-full rounded-xl py-3.5 text-base font-extrabold shadow-lg">
+                🌿 Войти в панель участника
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ЭКРАН 1: ПАНЕЛЬ ВЕДУЩЕГО (?room=XXXX&role=host)                       -->
+    <!-- ===================================================================== -->
+    <section id="host-dashboard" class="hidden space-y-6 animate-card">
+
+      <!-- Информационная плашка о режиме синхронизации (Firebase vs Локальный режим) -->
+      <div id="host-sync-notice-bar" class="rounded-2xl border px-4 py-3 text-xs sm:text-sm flex items-center justify-between gap-3">
+        <!-- Заполняется в renderHostDashboard() -->
+      </div>
+
+      <!-- Блок приглашения участников с прямыми ссылками -->
+      <div class="wood-panel rounded-3xl p-5 sm:p-6">
+        <div class="flex flex-wrap items-start justify-between gap-4 border-b border-amber-700/40 pb-4">
+          <div>
+            <div class="inline-flex items-center gap-2 rounded-full bg-amber-500/20 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-amber-300">
+              👑 Панель Ведущего • Комната <span id="host-code-badge" class="font-jumanji text-base text-white">----</span>
+            </div>
+            <h2 class="font-ancient mt-1.5 text-2xl sm:text-3xl font-bold text-amber-100">Приглашение участников в игру</h2>
+            <p class="text-xs sm:text-sm text-stone-300">Отправьте ученикам общую ссылку, персональную ссылку слота или продиктуйте код комнаты <strong id="host-code-inline" class="text-amber-300">----</strong>.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="copy-general-invite-btn" class="btn-gold rounded-xl px-4 py-2.5 text-xs sm:text-sm font-extrabold flex items-center gap-2">
+              <span>🔗 Скопировать общую ссылку для учеников</span>
+            </button>
+            <a id="open-preview-tab-btn" href="#" target="_blank" rel="noopener" class="rounded-xl border border-emerald-500/60 bg-emerald-950/80 px-3.5 py-2.5 text-xs font-bold text-emerald-200 hover:bg-emerald-900">
+              ↗ Открыть окно ученика (тест)
+            </a>
+          </div>
+        </div>
+
+        <!-- 3 персональные ссылки для Участника 1, 2, 3 -->
+        <div class="mt-4 grid gap-3 md:grid-cols-3" id="host-invite-slots-grid"></div>
+      </div>
+
+      <!-- Панель управления раундами Ведущего -->
+      <div class="wood-panel rounded-3xl p-5">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span id="host-round-pill" class="rounded-full bg-emerald-600 px-3 py-0.5 text-xs font-extrabold uppercase text-white">Лобби</span>
+              <span id="host-stage-pill" class="text-xs font-bold text-amber-200">Ожидание подключения участников</span>
+            </div>
+            <h3 id="host-current-title" class="font-ancient mt-1 text-2xl font-bold text-white">Подготовка к экспедиции</h3>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button id="host-start-game-btn" class="btn-gold rounded-xl px-5 py-3 text-sm font-extrabold">
+              ▶️ Начать Раунд 1
+            </button>
+            <button id="host-reveal-btn" class="hidden rounded-xl border border-sky-400 bg-sky-700 px-4 py-3 text-sm font-extrabold text-white hover:bg-sky-600">
+              👁️ Проверить ответы и начислить баллы
+            </button>
+            <button id="host-next-stage-btn" class="hidden btn-emerald rounded-xl px-5 py-3 text-sm font-extrabold">
+              ⏭️ Следующий этап
+            </button>
+            <button id="host-open-reset-btn" class="rounded-xl border border-stone-600 bg-stone-800 px-3.5 py-3 text-xs font-bold text-stone-300 hover:bg-stone-700">
+              🔄 Сбросить игру
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Игровая карта Джуманджи (Тропа 3 фишек к Изумруду) -->
+      <div class="wood-panel rounded-3xl p-5">
+        <div class="mb-3 flex items-center justify-between">
+          <h3 class="font-jumanji text-sm sm:text-base text-amber-300">🗺️ Карта Джуманджи — Движение фишек</h3>
+          <span class="text-xs text-stone-400">Раунд 1 → Раунд 6 → Изумруд (Центр)</span>
+        </div>
+
+        <div class="overflow-x-auto pb-1">
+          <div class="min-w-[680px]">
+            <div class="grid grid-cols-7 gap-2 text-center text-xs font-bold">
+              <div class="rounded-lg border border-amber-700/40 bg-stone-900/90 py-2 text-amber-200">Р1: Типы<br><span class="text-[10px] text-stone-400">1 балл</span></div>
+              <div class="rounded-lg border border-amber-700/40 bg-stone-900/90 py-2 text-amber-200">Р2: Ошибки<br><span class="text-[10px] text-stone-400">2 балла</span></div>
+              <div class="rounded-lg border border-amber-700/40 bg-stone-900/90 py-2 text-amber-200">Р3: Отряды<br><span class="text-[10px] text-stone-400">3 балла</span></div>
+              <div class="rounded-lg border border-amber-700/40 bg-stone-900/90 py-2 text-amber-200">Р4: Системы<br><span class="text-[10px] text-stone-400">4 балла</span></div>
+              <div class="rounded-lg border border-amber-700/40 bg-stone-900/90 py-2 text-amber-200">Р5: Кто я?<br><span class="text-[10px] text-stone-400">5 баллов</span></div>
+              <div class="rounded-lg border border-emerald-500/50 bg-emerald-950/80 py-2 text-emerald-300">Р6: Эволюция<br><span class="text-[10px] text-emerald-200">Ва-банк!</span></div>
+              <div class="rounded-lg border-2 border-emerald-400 bg-emerald-900/70 py-2 text-white">💎 ЦЕНТР<br><span class="text-[10px] text-emerald-200">ПОБЕДА</span></div>
+            </div>
+            <div id="host-board-tracks" class="mt-3 space-y-2.5"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Карточки 3 Учеников с вопросами, эталонными ответами и выбором игроков -->
+      <div id="host-players-monitor" class="grid gap-5 lg:grid-cols-3"></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ЭКРАН 2: ВХОД УЧАСТНИКА ПО ССЫЛКЕ (?room=XXXX&role=player)            -->
+    <!-- ===================================================================== -->
+    <section id="player-portal-entry" class="hidden mx-auto max-w-lg animate-card">
+      <div class="parchment-card rounded-3xl p-6 sm:p-8">
+        <div class="text-center">
+          <div class="jumanji-gem mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full border-2 border-amber-300 text-2xl">🌿</div>
+          <span class="rounded-full bg-emerald-900 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-emerald-100">
+            Вход в экспедицию Джуманджи
+          </span>
+          <h2 class="font-jumanji mt-2 text-2xl text-stone-900">Комната #<span id="entry-room-code">----</span></h2>
+          <p class="mt-1 text-xs font-semibold text-stone-700">Введите ваше имя и выберите игровую фишку:</p>
+        </div>
+
+        <div class="mt-5 space-y-4">
+          <div>
+            <label class="block text-xs font-extrabold uppercase text-stone-800">Ваше имя и фамилия:</label>
+            <input id="entry-student-name" type="text" placeholder="Например: Алишер Каримов" class="mt-1.5 w-full rounded-xl border-2 border-amber-800/50 bg-white px-4 py-3 text-base font-bold text-stone-900 focus:border-emerald-700 focus:outline-none" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-extrabold uppercase text-stone-800">Ваша роль / фишка в игре:</label>
+            <div id="entry-slot-buttons" class="mt-1.5 grid grid-cols-3 gap-2.5"></div>
+          </div>
+
+          <button id="confirm-player-join-btn" class="btn-emerald w-full rounded-xl py-3.5 text-base font-extrabold shadow-lg">
+            🚀 Присоединиться к игре
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Игровая арена Участника -->
+    <section id="player-game-screen" class="hidden mx-auto max-w-3xl space-y-5 animate-card">
+      <div class="wood-panel rounded-2xl p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div id="player-hud-icon" class="flex h-12 w-12 items-center justify-center rounded-xl border-2 border-amber-400 bg-stone-900 text-2xl">🦏</div>
+            <div>
+              <div class="flex items-center gap-2">
+                <span id="player-hud-slot" class="rounded bg-amber-500/20 px-2 py-0.5 text-[11px] font-bold uppercase text-amber-300">Участник 1</span>
+                <span class="text-xs text-stone-400">Комната: <strong id="player-hud-room" class="text-white">----</strong></span>
+              </div>
+              <h2 id="player-hud-name" class="text-lg font-extrabold text-white">Ученик</h2>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4">
+            <div class="text-right">
+              <div class="text-[11px] uppercase tracking-wider text-stone-400">Этап</div>
+              <div id="player-hud-stage" class="text-sm font-bold text-amber-300">Ожидание</div>
+            </div>
+            <div class="rounded-xl border border-emerald-500/50 bg-emerald-950/80 px-4 py-2 text-center">
+              <div class="text-[10px] font-bold uppercase text-emerald-300">Баллы</div>
+              <div id="player-hud-score" class="font-jumanji text-2xl font-black text-white">0</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="player-question-card" class="parchment-card rounded-3xl p-5 sm:p-8"></div>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // КОНФИГУРАЦИЯ ОБЛАЧНОЙ БАЗЫ ДАННЫХ FIREBASE REALTIME DATABASE
+    // =========================================================================
+    // Инструкция: чтобы играть с разных телефонов и компьютеров через интернет,
+    // создайте бесплатный проект в Firebase (console.firebase.google.com) ->
+    // Build -> Realtime Database (в тестовом режиме) и вставьте ссылку внутрь кавычек ниже.
+    // Пример: const FIREBASE_URL = "https://my-zoology-game-default-rtdb.firebaseio.com";
+    // Если оставить пустым "", игра автоматически будет работать в локальном режиме (вкладки одного браузера).
+    const FIREBASE_URL = "";
+
+    // =========================================================================
+    // 1. ЗВУКОВОЙ ДВИЖОК ДЖУМАНДЖИ (Web Audio API)
+    // =========================================================================
+    class JumanjiAudio {
+      constructor() {
+        this.enabled = true;
+        this.ctx = null;
+      }
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+      }
+      playDrumBeat() {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        [0, 0.22].forEach((offset, idx) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(idx === 0 ? 115 : 92, now + offset);
+          osc.frequency.exponentialRampToValueAtTime(38, now + offset + 0.28);
+          gain.gain.setValueAtTime(0.55, now + offset);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.32);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now + offset);
+          osc.stop(now + offset + 0.34);
+        });
+      }
+      playSuccess() {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        [523.25, 659.25, 783.99].forEach((freq, i) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now + i * 0.09);
+          gain.gain.setValueAtTime(0.22, now + i * 0.09);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.35);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now + i * 0.09);
+          osc.stop(now + i * 0.09 + 0.36);
+        });
+      }
+      playVictory() {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        [392.0, 523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now + i * 0.12);
+          gain.gain.setValueAtTime(0.28, now + i * 0.12);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.12 + 0.6);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now + i * 0.12);
+          osc.stop(now + i * 0.12 + 0.62);
+        });
+      }
+    }
+    const audio = new JumanjiAudio();
+
+    // =========================================================================
+    // 2. БАНК ВОПРОСОВ (7 КЛАСС РУз 2018: ОТ ПРОСТЕЙШИХ ДО РЫБ, БЕЗ ЗЕМНОВОДНЫХ)
+    // =========================================================================
+    const QUESTION_BANK = {
+      round1: [
+        [
+          {
+            prompt: "Признаки типа: Тело состоит из одной клетки, передвижение с помощью ложноножек (псевдоподий), жгутиков или ресничек; избыток воды удаляется через сократительную вакуоль. Выберите представителя:",
+            options: ["Эвглена зелёная (Тип Простейшие)", "Пресноводная гидра", "Белая планария", "Обыкновенный прудовик"],
+            correct: 0,
+            explanation: "Эвглена зелёная относится к типу Простейшие (класс Жгутиковые)."
+          },
+          {
+            prompt: "Признаки типа: Двухслойные многоклеточные животные с лучевой (радиальной) симметрией тела; имеется кишечная полость и стрекательные клетки. Выберите представителя:",
+            options: ["Аурелия / Ушастая медуза (Тип Кишечнополостные)", "Молочно-белая планария", "Человеческая аскарида", "Беззубка"],
+            correct: 0,
+            explanation: "Медуза аурелия относится к типу Кишечнополостные."
+          },
+          {
+            prompt: "Признаки типа: Тело сплющено в спинно-брюшном направлении, двусторонняя симметрия, полость тела отсутствует (промежутки заполнены паренхимой). Выберите представителя:",
+            options: ["Печёночный сосальщик (Тип Плоские черви)", "Дождевой червь", "Острица", "Медицинская пиявка"],
+            correct: 0,
+            explanation: "Печёночный сосальщик относится к типу Плоские черви (класс Сосальщики)."
+          }
+        ],
+        [
+          {
+            prompt: "Признаки типа: Несегментированное круглое в поперечном сечении тело, покрытое плотной кутикулой; имеется первичная полость тела и сквозной кишечник. Выберите представителя:",
+            options: ["Человеческая аскарида (Тип Круглые черви)", "Бычий цепень", "Нереида", "Виноградная улитка"],
+            correct: 0,
+            explanation: "Человеческая аскарида относится к типу Круглые черви."
+          },
+          {
+            prompt: "Признаки типа: Тело разделено на сходные сегменты (кольца), имеется вторичная полость тела (целом), замкнутая кровеносная система и метанефридии. Выберите представителя:",
+            options: ["Дождевой червь (Тип Кольчатые черви)", "Белая планария", "Ришта", "Эхинококк"],
+            correct: 0,
+            explanation: "Дождевой червь относится к типу Кольчатые черви (класс Малощетинковые)."
+          },
+          {
+            prompt: "Признаки типа: Мягкое несегментированное тело (голова, туловище, мускулистая нога), окружённое кожной складкой — мантией, выделяющей известковую раковину. Выберите представителя:",
+            options: ["Большой прудовик (Тип Моллюски)", "Речной рак", "Пескожил", "Актиния"],
+            correct: 0,
+            explanation: "Большой прудовик относится к типу Моллюски (класс Брюхоногие)."
+          }
+        ],
+        [
+          {
+            prompt: "Признаки типа: Тело сегментировано и разделено на отделы, покрыто хитиновым покровом, конечности членистые; кровеносная система незамкнутая. Выберите представителя:",
+            options: ["Крестовик обыкновенный (Тип Членистоногие)", "Каракатица", "Ланцетник", "Нереида"],
+            correct: 0,
+            explanation: "Паук-крестовик относится к типу Членистоногие (класс Паукообразные)."
+          },
+          {
+            prompt: "Признаки типа: Наличие внутреннего осевого скелета — хорды, нервной трубки на спинной стороне над хордой и жаберных щелей в глотке. Выберите представителя:",
+            options: ["Ланцетник (Тип Хордовые)", "Речной рак", "Осьминог", "Майский жук"],
+            correct: 0,
+            explanation: "Ланцетник — представитель типа Хордовые (подтип Бесчерепные)."
+          },
+          {
+            prompt: "Признаки типа: Исключительно морские животные с пятилучевой симметрией, известковым скелетом под кожей и водно-сосудистой (амбулакральной) системой. Выберите представителя:",
+            options: ["Морская звезда (Тип Иглокожие)", "Актиния", "Гребешок", "Мечехвост"],
+            correct: 0,
+            explanation: "Морская звезда относится к типу Иглокожие."
+          }
+        ]
+      ],
+
+      round2: [
+        [
+          {
+            prompt: "Найдите ОШИБОЧНОЕ утверждение об инфузории-туфельке:",
+            options: [
+              "У инфузории-туфельки имеется только одно крупное ядро, отвечающее за размножение и обмен веществ",
+              "Непереваренные остатки пищи выбрасываются через специальное отверстие — порошицу",
+              "Две сократительные вакуоли попеременно выводят избыток воды и вредные вещества",
+              "Движение осуществляется согласованными взмахами многочисленных ресничек"
+            ],
+            correct: 0,
+            explanation: "У инфузории-туфельки ДВА ядра: большое (вегетативное) и малое (генеративное)."
+          },
+          {
+            prompt: "Найдите ОШИБОЧНОЕ утверждение о пресноводной гидре:",
+            options: [
+              "Пищеварение у гидры происходит исключительно внутри кишечной полости без пищеварительных вакуолей",
+              "Наружный слой клеток (эктодерма) содержит стрекательные и кожно-мускульные клетки",
+              "Нервная система гидры имеет сетчатое (диффузное) строение",
+              "При благоприятных условиях гидра размножается бесполым путём — почкованием"
+            ],
+            correct: 0,
+            explanation: "Пищеварение у гидры смешанное: начинается в кишечной полости и завершается внутри клеток энтодермы."
+          },
+          {
+            prompt: "Найдите ОШИБОЧНОЕ утверждение о плоских червях (на примере бычьего цепня и белой планарии):",
+            options: [
+              "У бычьего цепня хорошо развита пищеварительная система с ротовым отверстием на головке",
+              "Белая планария — свободноживущий хищник, рот которой находится на брюшной стороне тела",
+              "Органы выделения плоских червей представлены протонефридиями с пламенными клетками",
+              "Бычий цепень — гермафродит, промежуточным хозяином служит крупный рогатый скот"
+            ],
+            correct: 0,
+            explanation: "У бычьего цепня пищеварительная система полностью отсутствует — он всасывает пищу всей поверхностью тела."
+          }
+        ],
+        [
+          {
+            prompt: "Найдите ОШИБОЧНОЕ утверждение о системах органов речного рака:",
+            options: [
+              "Кровеносная система речного рака замкнутая, кровь красного цвета течёт только по сосудам",
+              "Сердце речного рака имеет вид пятиугольного мешочка на спинной стороне головогруди",
+              "Органами дыхания речного рака служат перистые жабры под панцирем",
+              "Выделительная система представлена парой зелёных желез у основания длинных усиков"
+            ],
+            correct: 0,
+            explanation: "У речного рака кровеносная система НЕЗАМКНУТАЯ."
+          },
+          {
+            prompt: "Найдите ОШИБОЧНОЕ утверждение о строении паука-крестовика:",
+            options: [
+              "На голове паука-крестовика расположены пара сложных фасеточных глаз и пара длинных усиков",
+              "Пищеварение у паука внекишечное: он впрыскивает пищеварительный сок в жертву",
+              "Органами дыхания служат лёгочные мешки и трахеи",
+              "На нижней стороне брюшка находятся три пары паутинных бородавок"
+            ],
+            correct: 0,
+            explanation: "У паукообразных нет усиков и фасеточных глаз — у крестовика 8 простых глазков."
+          },
+          {
+            prompt: "Найдите ОШИБОЧНОЕ утверждение о насекомых (на примере майского жука и пчелы):",
+            options: [
+              "Кровеносная система насекомых переносит кислород от трахей ко всем клеткам тела",
+              "Органами выделения насекомых являются мальпигиевы сосуды и жировое тело",
+              "На груди насекомых расположены три пары ходильных ног и обычно две пары крыльев",
+              "Газообмен происходит через систему разветвлённых трубочек — трахей"
+            ],
+            correct: 0,
+            explanation: "Трахеи доставляют кислород напрямую к тканям, кровь насекомых газы не переносит."
+          }
+        ],
+        [
+          {
+            prompt: "Найдите ОШИБОЧНОЕ утверждение о моллюсках (беззубке и большом прудовике):",
+            options: [
+              "Беззубка активно охотится на мелких рачков с помощью языка с тёркой (радулой)",
+              "Большой прудовик дышит атмосферным воздухом с помощью лёгкого (складки мантии)",
+              "У беззубки отсутствуют голова и глаза, питается путём фильтрации воды через сифоны",
+              "Сердце моллюсков состоит из желудочка и одного или двух предсердий"
+            ],
+            correct: 0,
+            explanation: "Беззубка — пассивный фильтратор, у неё нет головы и радулы."
+          },
+          {
+            prompt: "Найдите ОШИБОЧНОЕ утверждение о хрящевых рыбах (акулах и скатах):",
+            options: [
+              "Хрящевые рыбы имеют плавательный пузырь и жаберные крышки, прикрывающие жаберные щели",
+              "Скелет акул и скатов в течение всей жизни остаётся хрящевым",
+              "Тело акул покрыто плакоидной чешуёй с эмалью и дентином",
+              "Оплодотворение у хрящевых рыб внутреннее"
+            ],
+            correct: 0,
+            explanation: "У хрящевых рыб НЕТ плавательного пузыря и жаберных крышек."
+          },
+          {
+            prompt: "Найдите ОШИБОЧНОЕ утверждение о кровеносной системе костных рыб:",
+            options: [
+              "Сердце костных рыб трёхкамерное, а по всему телу течёт смешанная кровь",
+              "Сердце состоит из двух камер — одного предсердия и одного желудочка",
+              "В сердце рыбы находится только венозная кровь",
+              "У рыб один замкнутый круг кровообращения"
+            ],
+            correct: 0,
+            explanation: "У костных рыб сердце двухкамерное, а к органам течёт артериальная кровь."
+          }
+        ]
+      ],
+
+      round3: [
+        [
+          {
+            taxon: "Класс Паукообразные (Arachnida)",
+            instruction: "Выберите ВСЕХ представителей этого класса (из 6 вариантов):",
+            options: ["Тарантул", "Скорпион", "Собачий клещ", "Муравей рыжий", "Мокрица", "Богомол"],
+            correctIndices: [0, 1, 2],
+            explanation: "Тарантул, скорпион и клещ — паукообразные. Муравей и богомол — насекомые, мокрица — ракообразное."
+          },
+          {
+            taxon: "Класс Ракообразные (Crustacea)",
+            instruction: "Выберите ВСЕХ представителей этого класса (из 6 вариантов):",
+            options: ["Дафния", "Циклоп", "Камчатский краб", "Водомерка", "Плавунец окаймлённый", "Каракурт"],
+            correctIndices: [0, 1, 2],
+            explanation: "Дафния, циклоп и краб — ракообразные. Водомерка и жук-плавунец — насекомые, каракурт — паук."
+          },
+          {
+            taxon: "Класс Двустворчатые моллюски (Bivalvia)",
+            instruction: "Выберите ВСЕХ представителей этого класса (из 6 вариантов):",
+            options: ["Беззубка", "Перловица", "Устрица", "Виноградная улитка", "Кальмар", "Слизень"],
+            correctIndices: [0, 1, 2],
+            explanation: "Беззубка, перловица и устрица — двустворчатые моллюски."
+          }
+        ],
+        [
+          {
+            taxon: "Отряд Жесткокрылые / Жуки (Coleoptera)",
+            instruction: "Выберите ВСЕХ представителей этого отряда (из 6 вариантов):",
+            options: ["Колорадский жук", "Божья коровка", "Жук-олень", "Клоп-солдатик", "Медведка", "Капустная белянка"],
+            correctIndices: [0, 1, 2],
+            explanation: "Колорадский жук, божья коровка и жук-олень относятся к отряду Жесткокрылые."
+          },
+          {
+            taxon: "Отряд Перепончатокрылые (Hymenoptera)",
+            instruction: "Выберите ВСЕХ представителей этого отряда (из 6 вариантов):",
+            options: ["Медоносная пчела", "Наездник (трихограмма)", "Шмель", "Комнатная муха", "Слепень", "Стрекоза-коромысло"],
+            correctIndices: [0, 1, 2],
+            explanation: "Пчела, наездник и шмель относятся к Перепончатокрылым."
+          },
+          {
+            taxon: "Отряд Чешуекрылые / Бабочки (Lepidoptera)",
+            instruction: "Выберите ВСЕХ представителей этого отряда (из 6 вариантов):",
+            options: ["Тутовый шелкопряд", "Яблонная плодожорка", "Махаон", "Саранча перелётная", "Комар малярийный", "Жужелица"],
+            correctIndices: [0, 1, 2],
+            explanation: "Тутовый шелкопряд, яблонная плодожорка и махаон — Чешуекрылые."
+          }
+        ],
+        [
+          {
+            taxon: "Класс Хрящевые рыбы (Chondrichthyes)",
+            instruction: "Выберите ВСЕХ представителей этого класса (из 6 вариантов):",
+            options: ["Катран (колючая акула)", "Морской кот (скат-хвостокол)", "Гигантская акула", "Осётр русский", "Сазан", "Судак"],
+            correctIndices: [0, 1, 2],
+            explanation: "Катран, морской кот и гигантская акула — хрящевые рыбы."
+          },
+          {
+            taxon: "Отряд Карпообразные (Cypriniformes)",
+            instruction: "Выберите ВСЕХ представителей этого отряда (из 6 вариантов):",
+            options: ["Сазан", "Толстолобик", "Маринка", "Речной окунь", "Щука", "Катран"],
+            correctIndices: [0, 1, 2],
+            explanation: "Сазан, толстолобик и маринка относятся к отряду Карпообразные."
+          },
+          {
+            taxon: "Отряд Двукрылые (Diptera)",
+            instruction: "Выберите ВСЕХ представителей этого отряда (из 6 вариантов):",
+            options: ["Комнатная муха", "Малярийный комар", "Овод", "Оса обыкновенная", "Бронзовка", "Кузнечик зелёный"],
+            correctIndices: [0, 1, 2],
+            explanation: "Муха, комар и овод имеют одну пару крыльев и жужжальца (отряд Двукрылые)."
+          }
+        ]
+      ],
+
+      round4: [
+        [
+          {
+            animal: "Дождевой червь (Класс Малощетинковые)",
+            system: "Пищеварительная система (последовательность отделов)",
+            options: [
+              "Рот → глотка → пищевод → зоб → мускульный желудок → средняя кишка → задняя кишка → анальное отверстие",
+              "Рот → зоб → глотка → печёночные выросты → тонкая кишка → клоака",
+              "Рот → глотка → пищевод → жевательный желудок → мальпигиевы сосуды → анальное отверстие",
+              "Рот → глотка → разветвлённый кишечник, слепо замкнутый на конце"
+            ],
+            correct: 0,
+            explanation: "Сквозной кишечник дождевого червя: рот → глотка → пищевод → зоб → мускульный желудок → средняя и задняя кишка → анальное отверстие."
+          },
+          {
+            animal: "Речной рак (Класс Ракообразные)",
+            system: "Пищеварительная система (последовательность отделов)",
+            options: [
+              "Рот → короткий пищевод → желудок (жевательный и цедильный отделы) → средняя кишка → задняя кишка → анальное отверстие",
+              "Рот → глотка → зоб → мускульный желудок → спиральный клапан → клоака",
+              "Рот → пищевод → желудок → мальпигиевы сосуды → слепая кишка → порошица",
+              "Рот → глотка → пищевод → двухкамерный желудок → плавательный пузырь → анальное отверстие"
+            ],
+            correct: 0,
+            explanation: "Желудок речного рака состоит из жевательного и цедильного отделов."
+          },
+          {
+            animal: "Речной окунь (Класс Костные рыбы)",
+            system: "Путь движения крови (один круг кровообращения)",
+            options: [
+              "Желудочек сердца → брюшная аорта → жаберные капилляры (обогащение O₂) → спинная аорта → капилляры органов → вены → предсердие",
+              "Предсердие → спинная аорта → капилляры органов → жаберные вены → желудочек",
+              "Левый желудочек → дуга аорты → капилляры тела → правое предсердие → жабры",
+              "Желудочек → лёгочная артерия → жабры → спинная аорта → правое предсердие"
+            ],
+            correct: 0,
+            explanation: "Из желудочка венозная кровь по брюшной аорте идёт в жабры, а затем по спинной аорте к органам."
+          }
+        ],
+        [
+          {
+            animal: "Майский жук (Класс Насекомые)",
+            system: "Дыхательная система (путь поступления воздуха к клеткам)",
+            options: [
+              "Дыхальца (стигмы) на брюшке → крупные трахейные стволы → мельчайшие разветвления трахей → непосредственно клетки тела",
+              "Ноздри → глотка → гортань → трахея → бронхи → лёгочные мешки",
+              "Вводной сифон → мантийная полость → жаберные лепестки → гемолимфа",
+              "Дыхальца → лёгочные мешки → сердце → артерии → клетки тела"
+            ],
+            correct: 0,
+            explanation: "Через дыхальца воздух попадает в трахеи, которые доставляют кислород прямо к клеткам."
+          },
+          {
+            animal: "Беззубка (Класс Двустворчатые моллюски)",
+            system: "Ток воды при дыхании и питании",
+            options: [
+              "Нижний вводной сифон → мантийная полость → жабры и ротовое отверстие → верхний выводной сифон",
+              "Верхний выводной сифон → лёгкое → околосердечная сумка → нижний вводной сифон",
+              "Ротовое отверстие → глотка с радулой → желудок → жаберные щели",
+              "Дыхальце → мантийная полость → кровеносные сосуды лёгкого → выводной сифон"
+            ],
+            correct: 0,
+            explanation: "Вода входит через нижний вводной сифон, омывает жабры, приносит пищу ко рту и выходит через верхний выводной сифон."
+          },
+          {
+            animal: "Белая планария (Класс Ресничные черви)",
+            system: "Пищеварительная система",
+            options: [
+              "Рот на брюшной стороне → мускулистая глотка → три ветви слепо замкнутого кишечника",
+              "Рот на переднем конце → пищевод → зоб → желудок → задняя кишка → анальное отверстие",
+              "Ротовая присоска → глотка → пищевод → сквозной кишечник → порошица",
+              "Пищеварительная система отсутствует, всасывание идёт через покровы тела"
+            ],
+            correct: 0,
+            explanation: "У белой планарии рот на брюшной стороне переходит в глотку и трёхветвистый слепо замкнутый кишечник."
+          }
+        ],
+        [
+          {
+            animal: "Дождевой червь (Тип Кольчатые черви)",
+            system: "Выделительная система",
+            options: [
+              "Попарно в каждом сегменте: ресничная воронка в полости тела → извитой каналец → выделительная пора наружу",
+              "Пара зелёных желез у основания усиков",
+              "Мальпигиевы сосуды на границе средней и задней кишки",
+              "Туловищные почки → мочеточники → мочевой пузырь → мочевое отверстие"
+            ],
+            correct: 0,
+            explanation: "Метанефридии расположены попарно в каждом сегменте тела."
+          },
+          {
+            animal: "Речной окунь (Класс Костные рыбы)",
+            system: "Выделительная система",
+            options: [
+              "Лентовидные туловищные почки → два мочеточника → мочевой пузырь → выделительное отверстие позади анального",
+              "Зелёные железы в головном отделе → выделительные поры у основания жабр",
+              "Разветвлённые канальцы с пламенными клетками (протонефридии)",
+              "Мальпигиевы сосуды → задняя кишка → клоака"
+            ],
+            correct: 0,
+            explanation: "У рыб две лентовидные туловищные почки под позвоночником, два мочеточника и мочевой пузырь."
+          },
+          {
+            animal: "Ланцетник (Подтип Бесчерепные)",
+            system: "Пищеварительная и дыхательная системы",
+            options: [
+              "Предротовая воронка со щупальцами → рот → глотка с жаберными щелями → кишечник с печёночным выростом → анальное отверстие",
+              "Рот с челюстями → пищевод → желудок → плавательный пузырь → кишечник → клоака",
+              "Рот → глотка → зоб → мускульный желудок → средняя кишка → анальное отверстие",
+              "Вводной сифон → мантийная полость → жабры → выводной сифон"
+            ],
+            correct: 0,
+            explanation: "У ланцетника глотка пронизана жаберными щелями и служит как для фильтрации пищи, так и для дыхания."
+          }
+        ]
+      ],
+
+      round5: [
+        [
+          {
+            riddle: "«Я обитаю в пресных водоёмах и не имею постоянной формы тела. Передвигаюсь с помощью выростов цитоплазмы — ложноножек, ими же захватываю пищу. При неблагоприятных условиях образую цисту». Кто я?",
+            options: ["Амёба обыкновенная", "Эвглена зелёная", "Инфузория-туфелька", "Вольвокс"],
+            correct: 0,
+            explanation: "Амёба обыкновенная не имеет постоянной формы тела и передвигается ложноножками."
+          },
+          {
+            riddle: "«На свету я питаюсь как растение благодаря хлоропластам, а в темноте перехожу на гетеротрофное питание. У меня есть светочувствительный красный глазок (стигма) и один жгутик». Кто я?",
+            options: ["Эвглена зелёная", "Инфузория-туфелька", "Амёба дизентерийная", "Лямблия"],
+            correct: 0,
+            explanation: "Эвглена зелёная сочетает автотрофное и гетеротрофное питание."
+          },
+          {
+            riddle: "«Я вызываю тяжёлое заболевание человека — малярию. В организме человека разрушаю эритроциты, а моим окончательным хозяином и переносчиком является самка комара рода Анофелес». Кто я?",
+            options: ["Малярийный плазмодий", "Дизентерийная амёба", "Трипаносома", "Печёночный сосальщик"],
+            correct: 0,
+            explanation: "Малярийный плазмодий (класс Споровики) переносится малярийным комаром."
+          }
+        ],
+        [
+          {
+            riddle: "«Я опасный паразит печени овец, коров и человека. Моя ресничная личинка в воде внедряется в тело промежуточного хозяина — малого прудовика, а затем прикрепляется к траве в виде цисты». Кто я?",
+            options: ["Печёночный сосальщик", "Бычий цепень", "Эхинококк", "Человеческая аскарида"],
+            correct: 0,
+            explanation: "Промежуточный хозяин печёночного сосальщика — малый прудовик."
+          },
+          {
+            riddle: "«Моя длина достигает 4–10 метров, на головке только 4 присоски без крючьев, у меня нет кишечника, а моя личинка (финна) развивается в мышцах крупного рогатого скота». Кто я?",
+            options: ["Бычий цепень (невооружённый)", "Свиной цепень", "Ришта", "Эхинококк"],
+            correct: 0,
+            explanation: "Бычий цепень имеет на головке 4 присоски и развивается со сменой хозяев (КРС и человек)."
+          },
+          {
+            riddle: "«Я паразитический круглый червь длиной 20–40 см. У меня нет присосок, а мои личинки совершают миграцию из кишечника через кровь в печень, сердце и лёгкие, после чего при кашле снова проглатываются». Кто я?",
+            options: ["Человеческая аскарида", "Острица", "Власоглав", "Белая планария"],
+            correct: 0,
+            explanation: "Личинки человеческой аскариды мигрируют в лёгкие, так как для развития им необходим кислород."
+          }
+        ],
+        [
+          {
+            riddle: "«Я — полезное перепончатокрылое насекомое размером менее 1 мм. Откладываю свои яйца внутрь яиц вредителей хлопчатника и сада (совки, плодожорки), уничтожая их до вылупления». Кто я?",
+            options: ["Трихограмма (наездник-яйцеед)", "Златоглазка", "Божья коровка", "Жужелица"],
+            correct: 0,
+            explanation: "Трихограмма разводится в биолабораториях Узбекистана для биологической защиты урожая."
+          },
+          {
+            riddle: "«Я — одомашненное насекомое, играющее важную роль в экономике Узбекистана. Моя гусеница питается листьями шелковицы и перед окукливанием плетёт шёлковую нить длиной до 1500 метров». Кто я?",
+            options: ["Тутовый шелкопряд", "Непарный шелкопряд", "Капустная белянка", "Яблонная плодожорка"],
+            correct: 0,
+            explanation: "Тутовый шелкопряд (отряд Чешуекрылые) даёт натуральный шёлк."
+          },
+          {
+            riddle: "«Я — самый высокоорганизованный моллюск. Моя нога превратилась в воронку и 8–10 щупалец с присосками вокруг рта, у меня есть чернильный мешок и сложные глаза». Кто я?",
+            options: ["Осьминог (или каракатица / кальмар)", "Большой прудовик", "Перловица", "Виноградная улитка"],
+            correct: 0,
+            explanation: "Осьминоги и кальмары (класс Головоногие) имеют чернильный мешок и высокоразвитую нервную систему."
+          }
+        ],
+        [
+          {
+            riddle: "«Меня называют живой схемой хордовых. Я зарываюсь в морской песок, не имею ни черепа, ни головного мозга, ни сердца, а моя хорда сохраняется всю жизнь». Кто я?",
+            options: ["Ланцетник", "Минога", "Скат-хвостокол", "Морской конёк"],
+            correct: 0,
+            explanation: "Ланцетник — представитель подтипа Бесчерепные."
+          },
+          {
+            riddle: "«Я — ценная промысловая рыба отряда Осетрообразные. Мой скелет в основном хрящевой, хорда сохраняется всю жизнь, а вдоль тела тянутся пять рядов костных жучек». Кто я?",
+            options: ["Осётр (или белуга / севрюга)", "Катран", "Толстолобик", "Судак"],
+            correct: 0,
+            explanation: "Осетровые имеют преимущественно хрящевой скелет и 5 рядов костных жучек."
+          },
+          {
+            riddle: "«У меня нет плавательного пузыря и жаберных крышек, зато тело покрыто острой плакоидной чешуёй. Чтобы дышать и не утонуть, я постоянно нахожусь в движении». Кто я?",
+            options: ["Акула (класс Хрящевые рыбы)", "Щука обыкновенная", "Сазан", "Сом обыкновенный"],
+            correct: 0,
+            explanation: "Акулы лишены плавательного пузыря и жаберных крышек."
+          }
+        ]
+      ],
+
+      round6: [
+        {
+          title: "Эволюционная ветвь I: От клетки к хордовым",
+          instruction: "Расположите этапы эволюции животного мира в ПРАВИЛЬНОМ хронологическом порядке (от самых древних вверху к более поздним внизу):",
+          correctOrder: [
+            "1. Древние одноклеточные жгутиковые",
+            "2. Колониальные жгутиковые (типа вольвокса)",
+            "3. Древние двухслойные многоклеточные (Кишечнополостные)",
+            "4. Древние ресничные плоские черви (двусторонняя симметрия)",
+            "5. Древние морские многощетинковые кольчатые черви",
+            "6. Первичные бесчерепные хордовые (предки ланцетника)",
+            "7. Древние панцирные и хрящевые челюстноротые рыбы"
+          ],
+          initialShuffled: [
+            "5. Древние морские многощетинковые кольчатые черви",
+            "2. Колониальные жгутиковые (типа вольвокса)",
+            "7. Древние панцирные и хрящевые челюстноротые рыбы",
+            "1. Древние одноклеточные жгутиковые",
+            "4. Древние ресничные плоские черви (двусторонняя симметрия)",
+            "6. Первичные бесчерепные хордовые (предки ланцетника)",
+            "3. Древние двухслойные многоклеточные (Кишечнополостные)"
+          ]
+        },
+        {
+          title: "Эволюционная ветвь II: Развитие беспозвоночных и позвоночных",
+          instruction: "Расположите этапы исторического развития животных в ПРАВИЛЬНОМ порядке (от ранних предков вверху к более сложным формам внизу):",
+          correctOrder: [
+            "1. Древние гетеротрофные жгутиконосцы",
+            "2. Древние колониальные простейшие",
+            "3. Древние радиально-симметричные двухслойные животные",
+            "4. Древние трёхслойные бесполостные черви",
+            "5. Древние сегментированные целомические черви",
+            "6. Древние членистоногие (трилобитообразные предки)",
+            "7. Древние костные рыбы (кистепёрые и лучепёрые)"
+          ],
+          initialShuffled: [
+            "4. Древние трёхслойные бесполостные черви",
+            "7. Древние костные рыбы (кистепёрые и лучепёрые)",
+            "1. Древние гетеротрофные жгутиконосцы",
+            "6. Древние членистоногие (трилобитообразные предки)",
+            "3. Древние радиально-симметричные двухслойные животные",
+            "5. Древние сегментированные целомические черви",
+            "2. Древние колониальные простейшие"
+          ]
+        },
+        {
+          title: "Эволюционная ветвь III: Усложнение систем органов в эволюции",
+          instruction: "Расположите этапы эволюции животного царства в ПРАВИЛЬНОМ порядке (от примитивных вверху к высокоорганизованным внизу):",
+          correctOrder: [
+            "1. Одноклеточные организмы с органоидами движения",
+            "2. Многоклеточные с диффузной нервной системой (Кишечнополостные)",
+            "3. Двусторонне-симметричные животные с протонефридиями (Плоские черви)",
+            "4. Животные со сквозным кишечником и первичной полостью (Круглые черви)",
+            "5. Животные с замкнутой кровеносной системой и целомом (Кольчатые черви)",
+            "6. Членистоногие с хитиновым покровом и трахеями (Насекомые)",
+            "7. Первичноводные позвоночные с двухкамерным сердцем (Рыбы)"
+          ],
+          initialShuffled: [
+            "6. Членистоногие с хитиновым покровом и трахеями (Насекомые)",
+            "3. Двусторонне-симметричные животные с протонефридиями (Плоские черви)",
+            "1. Одноклеточные организмы с органоидами движения",
+            "7. Первичноводные позвоночные с двухкамерным сердцем (Рыбы)",
+            "4. Животные со сквозным кишечником и первичной полостью (Круглые черви)",
+            "2. Многоклеточные с диффузной нервной системой (Кишечнополостные)",
+            "5. Животные с замкнутой кровеносной системой и целомом (Кольчатые черви)"
+          ]
+        }
+      ]
+    };
+
+    const ROUNDS_META = [
+      null,
+      { num: 1, title: "Раунд 1: «Тайна Типа»", stages: 3, points: 1, desc: "Определите представителя типа по характерным признакам" },
+      { num: 2, title: "Раунд 2: «Найди ошибку в джунглях»", stages: 3, points: 2, desc: "Выявите одно ошибочное утверждение о системах органов" },
+      { num: 3, title: "Раунд 3: «Собери отряд / класс»", stages: 3, points: 3, desc: "Выберите всех представителей указанного класса или отряда" },
+      { num: 4, title: "Раунд 4: «Анатомический лабиринт»", stages: 3, points: 4, desc: "Найдите верную последовательность органов или этапов" },
+      { num: 5, title: "Раунд 5: «Кто я?»", stages: 4, points: 5, desc: "Отгадайте животное по описанию от первого лица" },
+      { num: 6, title: "Раунд 6: «Древо Эволюции (ВА-БАНК!)»", stages: 1, points: 0, desc: "100% верная эволюционная цепочка приносит АБСОЛЮТНУЮ ПОБЕДУ!" }
+    ];
+
+    const PLAYER_ICONS = ["🦏", "🐆", "🐊"];
+    const PLAYER_LABELS = ["Участник 1 (Носорог)", "Участник 2 (Леопард)", "Участник 3 (Крокодил)"];
+    const PLAYER_COLORS = ["text-amber-300", "text-emerald-300", "text-sky-300"];
+
+    // =========================================================================
+    // 3. ГИБРИДНАЯ СИНХРОНИЗАЦИЯ (FIREBASE REST API / SSE + LOCALSTORAGE/BC)
+    // =========================================================================
+    const CLEAN_FIREBASE_URL = (typeof FIREBASE_URL === "string") ? FIREBASE_URL.trim().replace(/\/+$/, "") : "";
+    const IS_CLOUD_ENABLED = CLEAN_FIREBASE_URL.length > 0 && /^https?:\/\//i.test(CLEAN_FIREBASE_URL);
+
+    function updateTopSyncIndicator() {
+      const pill = document.getElementById('sync-status-pill');
+      const dot = document.getElementById('sync-dot');
+      const txt = document.getElementById('sync-status-text');
+      if (IS_CLOUD_ENABLED) {
+        pill.className = "flex items-center gap-1.5 rounded-full border border-emerald-500/50 bg-emerald-950/90 px-3 py-1 text-[11px] text-emerald-300";
+        dot.className = "h-2 w-2 rounded-full bg-emerald-400 animate-pulse";
+        txt.textContent = "Облачная синхронизация Firebase активна";
+      } else {
+        pill.className = "flex items-center gap-1.5 rounded-full border border-amber-500/50 bg-amber-950/90 px-3 py-1 text-[11px] text-amber-200";
+        dot.className = "h-2 w-2 rounded-full bg-amber-400";
+        txt.textContent = "Локальный режим (вкладки)";
+      }
+    }
+
+    function buildInviteUrl(roomCode, role, slotOneBased = null) {
+      const url = new URL(window.location.href.split('?')[0].split('#')[0]);
+      url.searchParams.set('room', roomCode);
+      url.searchParams.set('role', role);
+      if (slotOneBased !== null) {
+        url.searchParams.set('slot', String(slotOneBased));
+      }
+      return url.toString();
+    }
+
+    function updateBrowserUrl(roomCode, role, slotOneBased = null) {
+      try {
+        const newUrl = buildInviteUrl(roomCode, role, slotOneBased);
+        window.history.replaceState({}, '', newUrl);
+      } catch (e) {}
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+      const tmp = document.createElement('textarea');
+      tmp.value = text;
+      tmp.style.position = 'fixed';
+      tmp.style.opacity = '0';
+      document.body.appendChild(tmp);
+      tmp.select();
+      document.execCommand('copy');
+      document.body.removeChild(tmp);
+      showToast(successMsg, "📋");
+    }
+
+    // Локальный канал связи между вкладками одного устройства
+    const bc = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('jumanji_zoology_hybrid_v3') : null;
+    const STORAGE_PREFIX = 'jumanji_zoology_room_';
+
+    let session = {
+      role: null,            // 'host' | 'player'
+      roomCode: null,        // '4829'
+      playerIndex: null,     // 0, 1, 2
+      preselectedSlot: null, // 0, 1, 2
+      joined: false,
+      eventSource: null,
+      pollTimer: null
+    };
+
+    let gameState = null;
+
+    let localStudentDraft = {
+      roundKey: "",
+      singleChoice: null,
+      multiChoice: [],
+      orderList: []
+    };
+
+    function createInitialRoomStructure(roomCode, names) {
+      const playersObj = {};
+      [0, 1, 2].forEach(idx => {
+        playersObj[`slot${idx + 1}`] = {
+          index: idx,
+          name: (names[idx] && names[idx].trim()) ? names[idx].trim() : `Ученик ${idx + 1}`,
+          connected: false,
+          score: 0,
+          boardStep: 0,
+          submitted: false,
+          answerData: null,
+          isCorrect: null,
+          r6Percent: 0
+        };
+      });
+
+      return {
+        state: {
+          roomCode,
+          status: "lobby", // 'lobby' | 'question' | 'reveal' | 'finished'
+          round: 0,
+          stage: 0,
+          updatedAt: Date.now(),
+          winnerInfo: null
+        },
+        players: playersObj
+      };
+    }
+
+    // Преобразование узла Firebase { state, players: { slot1, slot2, slot3 } } в единый внутренний объект gameState
+    function normalizeRoomNode(roomCode, rawNode) {
+      if (!rawNode || !rawNode.state) return null;
+      const st = rawNode.state;
+      const plMap = rawNode.players || {};
+      const playersArr = [0, 1, 2].map(idx => {
+        const slotKey = `slot${idx + 1}`;
+        const p = plMap[slotKey] || {};
+        return {
+          index: idx,
+          name: p.name || `Ученик ${idx + 1}`,
+          connected: Boolean(p.connected),
+          score: Number(p.score || 0),
+          boardStep: Number(p.boardStep || 0),
+          submitted: Boolean(p.submitted),
+          answerData: (p.answerData !== undefined) ? p.answerData : null,
+          isCorrect: (p.isCorrect !== undefined) ? p.isCorrect : null,
+          r6Percent: Number(p.r6Percent || 0)
+        };
+      });
+
+      return {
+        roomCode: st.roomCode || roomCode,
+        status: st.status || "lobby",
+        round: Number(st.round || 0),
+        stage: Number(st.stage || 0),
+        updatedAt: Number(st.updatedAt || Date.now()),
+        winnerInfo: st.winnerInfo || null,
+        players: playersArr
+      };
+    }
+
+    function stateToRawNode(gs) {
+      const playersObj = {};
+      gs.players.forEach((p, idx) => {
+        playersObj[`slot${idx + 1}`] = {
+          index: idx,
+          name: p.name,
+          connected: p.connected,
+          score: p.score,
+          boardStep: p.boardStep,
+          submitted: p.submitted,
+          answerData: p.answerData,
+          isCorrect: p.isCorrect,
+          r6Percent: p.r6Percent
+        };
+      });
+      return {
+        state: {
+          roomCode: gs.roomCode,
+          status: gs.status,
+          round: gs.round,
+          stage: gs.stage,
+          updatedAt: Date.now(),
+          winnerInfo: gs.winnerInfo || null
+        },
+        players: playersObj
+      };
+    }
+
+    // Атомарная запись всей комнаты (при создании или сбросе)
+    async function writeFullRoom(roomCode, rawNode) {
+      rawNode.state.updatedAt = Date.now();
+      const normalized = normalizeRoomNode(roomCode, rawNode);
+      gameState = normalized;
+
+      if (IS_CLOUD_ENABLED) {
+        try {
+          await fetch(`${CLEAN_FIREBASE_URL}/rooms/${roomCode}.json`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(rawNode)
+          });
+        } catch (err) {
+          console.error("Firebase PUT error:", err);
+        }
+      }
+
+      saveLocalStorageNode(roomCode, rawNode);
+      if (bc) bc.postMessage({ type: 'ROOM_UPDATED', roomCode, rawNode });
+      renderView();
+    }
+
+    // Атомарный PATCH только для узла state (использует Ведущий при смене раунда/этапа)
+    async function patchHostState(roomCode, statePatch, playersResetPatch = null) {
+      statePatch.updatedAt = Date.now();
+
+      if (gameState) {
+        Object.assign(gameState, statePatch);
+        if (playersResetPatch) {
+          [0, 1, 2].forEach(idx => {
+            const pPatch = playersResetPatch[`slot${idx + 1}`];
+            if (pPatch) Object.assign(gameState.players[idx], pPatch);
+          });
+        }
+      }
+
+      if (IS_CLOUD_ENABLED) {
+        try {
+          const patchPayload = {};
+          Object.keys(statePatch).forEach(k => {
+            patchPayload[`state/${k}`] = statePatch[k];
+          });
+          if (playersResetPatch) {
+            Object.keys(playersResetPatch).forEach(slotKey => {
+              const pObj = playersResetPatch[slotKey];
+              Object.keys(pObj).forEach(pk => {
+                patchPayload[`players/${slotKey}/${pk}`] = pObj[pk];
+              });
+            });
+          }
+          await fetch(`${CLEAN_FIREBASE_URL}/rooms/${roomCode}.json`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(patchPayload)
+          });
+        } catch (err) {
+          console.error("Firebase PATCH host error:", err);
+        }
+      }
+
+      if (gameState) {
+        const raw = stateToRawNode(gameState);
+        saveLocalStorageNode(roomCode, raw);
+        if (bc) bc.postMessage({ type: 'ROOM_UPDATED', roomCode, rawNode: raw });
+      }
+      renderView();
+    }
+
+    // Атомарный PATCH только для слота конкретного ученика `rooms/{roomCode}/players/slot{slot}.json`
+    async function patchPlayerSlot(roomCode, playerIndex, slotPatch) {
+      const slotOneBased = playerIndex + 1;
+      const slotKey = `slot${slotOneBased}`;
+
+      if (gameState && gameState.players[playerIndex]) {
+        Object.assign(gameState.players[playerIndex], slotPatch);
+      }
+
+      if (IS_CLOUD_ENABLED) {
+        try {
+          await fetch(`${CLEAN_FIREBASE_URL}/rooms/${roomCode}/players/${slotKey}.json`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(slotPatch)
+          });
+        } catch (err) {
+          console.error("Firebase PATCH player slot error:", err);
+        }
+      }
+
+      // Обновляем локальное хранилище и вкладки
+      const localRaw = loadLocalStorageNode(roomCode);
+      if (localRaw && localRaw.players && localRaw.players[slotKey]) {
+        Object.assign(localRaw.players[slotKey], slotPatch);
+        saveLocalStorageNode(roomCode, localRaw);
+      }
+      if (bc) {
+        bc.postMessage({
+          type: 'PLAYER_SLOT_PATCH',
+          roomCode,
+          playerIndex,
+          slotPatch
+        });
+      }
+      renderView();
+    }
+
+    // Чтение комнаты (из Firebase или из localStorage)
+    async function fetchRoomOnce(roomCode) {
+      if (IS_CLOUD_ENABLED) {
+        try {
+          const res = await fetch(`${CLEAN_FIREBASE_URL}/rooms/${roomCode}.json`, { cache: 'no-store' });
+          if (res.ok) {
+            const data = await res.json();
+            if (data && data.state) {
+              saveLocalStorageNode(roomCode, data);
+              return normalizeRoomNode(roomCode, data);
+            }
+          }
+        } catch (err) {
+          console.error("Firebase GET error:", err);
+        }
+      }
+
+      const localRaw = loadLocalStorageNode(roomCode);
+      return normalizeRoomNode(roomCode, localRaw);
+    }
+
+    function saveLocalStorageNode(roomCode, rawNode) {
+      try {
+        localStorage.setItem(STORAGE_PREFIX + roomCode, JSON.stringify(rawNode));
+      } catch (e) {}
+    }
+
+    function loadLocalStorageNode(roomCode) {
+      try {
+        const str = localStorage.getItem(STORAGE_PREFIX + roomCode);
+        return str ? JSON.parse(str) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    // Подписка на обновления комнаты: SSE EventSource + быстрый polling 800 мс (для Firebase) и storage/BroadcastChannel (локально)
+    function startRoomSync(roomCode) {
+      stopRoomSync();
+
+      if (IS_CLOUD_ENABLED) {
+        // 1) Server-Sent Events (SSE) поток из Firebase REST API
+        try {
+          const es = new EventSource(`${CLEAN_FIREBASE_URL}/rooms/${roomCode}.json`);
+          const handleSSE = (ev) => {
+            if (!ev.data || ev.data === 'null') return;
+            try {
+              const parsed = JSON.parse(ev.data);
+              if (parsed && parsed.path === '/' && parsed.data) {
+                const norm = normalizeRoomNode(roomCode, parsed.data);
+                if (norm) applyIncomingState(norm);
+              } else {
+                // При частичном патче делаем быстрое чтение актуального состояния
+                fetchRoomOnce(roomCode).then(norm => {
+                  if (norm) applyIncomingState(norm);
+                });
+              }
+            } catch (e) {}
+          };
+          es.addEventListener('put', handleSSE);
+          es.addEventListener('patch', handleSSE);
+          session.eventSource = es;
+        } catch (e) {}
+
+        // 2) Гарантированный быстрый polling каждые 800 мс (на случай закрытия SSE мобильным браузером)
+        session.pollTimer = setInterval(async () => {
+          if (!session.roomCode) return;
+          const norm = await fetchRoomOnce(session.roomCode);
+          if (norm) applyIncomingState(norm);
+        }, 800);
+      } else {
+        // В локальном режиме просим вкладку ведущего откликнуться, если открыта новая вкладка
+        if (bc && session.role === 'player') {
+          bc.postMessage({ type: 'PING_HOST', roomCode });
+        }
+      }
+    }
+
+    function stopRoomSync() {
+      if (session.eventSource) {
+        session.eventSource.close();
+        session.eventSource = null;
+      }
+      if (session.pollTimer) {
+        clearInterval(session.pollTimer);
+        session.pollTimer = null;
+      }
+    }
+
+    // Слушатель localStorage между вкладками
+    window.addEventListener('storage', (ev) => {
+      if (!session.roomCode) return;
+      if (ev.key === STORAGE_PREFIX + session.roomCode && ev.newValue) {
+        try {
+          const norm = normalizeRoomNode(session.roomCode, JSON.parse(ev.newValue));
+          if (norm) applyIncomingState(norm);
+        } catch (e) {}
+      }
+    });
+
+    // Слушатель BroadcastChannel между вкладками
+    if (bc) {
+      bc.onmessage = (ev) => {
+        const msg = ev.data;
+        if (!msg || msg.roomCode !== session.roomCode) return;
+
+        if (msg.type === 'ROOM_UPDATED' && msg.rawNode) {
+          const norm = normalizeRoomNode(session.roomCode, msg.rawNode);
+          if (norm) applyIncomingState(norm);
+        } else if (msg.type === 'PLAYER_SLOT_PATCH' && gameState) {
+          const p = gameState.players[msg.playerIndex];
+          if (p) {
+            Object.assign(p, msg.slotPatch);
+            saveLocalStorageNode(session.roomCode, stateToRawNode(gameState));
+            renderView();
+          }
+        } else if (msg.type === 'PING_HOST' && session.role === 'host' && gameState) {
+          bc.postMessage({ type: 'ROOM_UPDATED', roomCode: session.roomCode, rawNode: stateToRawNode(gameState) });
+        }
+      };
+    }
+
+    function applyIncomingState(incoming) {
+      const prevRound = gameState ? gameState.round : 0;
+      const prevStage = gameState ? gameState.stage : 0;
+      const prevStatus = gameState ? gameState.status : '';
+
+      // Проверяем, изменились ли данные, чтобы не перерисовывать DOM впустую во время polling
+      const prevSig = gameState ? JSON.stringify(gameState) : '';
+      const nextSig = JSON.stringify(incoming);
+      if (prevSig === nextSig) return;
+
+      gameState = incoming;
+
+      if (incoming.status === 'question' && (incoming.round !== prevRound || incoming.stage !== prevStage || prevStatus !== 'question')) {
+        audio.playDrumBeat();
+      } else if (incoming.status === 'finished' && prevStatus !== 'finished') {
+        audio.playVictory();
+      }
+
+      renderView();
+    }
+
+    // =========================================================================
+    // 4. ПРОВЕРКА ОТВЕТОВ И ЛОГИКА 6 РАУНДОВ
+    // =========================================================================
+    function getQuestionFor(round, stage, playerIndex) {
+      if (round < 1 || round > 6) return null;
+      if (round === 6) return QUESTION_BANK.round6[playerIndex];
+      const stageArr = QUESTION_BANK[`round${round}`][stage - 1];
+      return stageArr ? stageArr[playerIndex] : null;
+    }
+
+    function evaluateAnswer(round, stage, playerIndex, answerData) {
+      const q = getQuestionFor(round, stage, playerIndex);
+      if (!q || answerData === null || answerData === undefined) {
+        return { isCorrect: false, points: 0, percent: 0 };
+      }
+      if (round === 1 || round === 2 || round === 4 || round === 5) {
+        const ok = Number(answerData) === q.correct;
+        return { isCorrect: ok, points: ok ? ROUNDS_META[round].points : 0, percent: ok ? 100 : 0 };
+      }
+      if (round === 3) {
+        const chosen = Array.isArray(answerData) ? [...answerData].sort((a, b) => a - b) : [];
+        const target = [...q.correctIndices].sort((a, b) => a - b);
+        const ok = chosen.length === target.length && chosen.every((v, i) => v === target[i]);
+        return { isCorrect: ok, points: ok ? ROUNDS_META[3].points : 0, percent: ok ? 100 : 0 };
+      }
+      if (round === 6) {
+        const sub = Array.isArray(answerData) ? answerData : [];
+        const corr = q.correctOrder;
+        let matches = 0;
+        for (let i = 0; i < corr.length; i++) {
+          if (sub[i] === corr[i]) matches++;
+        }
+        const percent = Math.round((matches / corr.length) * 100);
+        return { isCorrect: percent === 100, points: Math.round(percent / 10), percent };
+      }
+      return { isCorrect: false, points: 0, percent: 0 };
+    }
+
+    // Переход Ведущего на следующий этап или раунд (атомарный PATCH)
+    async function advanceHostStage() {
+      if (!gameState) return;
+      let nextRound = gameState.round;
+      let nextStage = gameState.stage;
+      let nextStatus = 'question';
+
+      if (gameState.status === 'lobby') {
+        nextRound = 1;
+        nextStage = 1;
+        nextStatus = 'question';
+      } else {
+        const meta = ROUNDS_META[gameState.round];
+        if (gameState.stage < meta.stages) {
+          nextStage = gameState.stage + 1;
+          nextStatus = 'question';
+        } else if (gameState.round < 6) {
+          nextRound = gameState.round + 1;
+          nextStage = 1;
+          nextStatus = 'question';
+        } else {
+          await finalizeWinnerAndSave();
+          return;
+        }
+      }
+
+      const playersResetPatch = {};
+      [0, 1, 2].forEach(idx => {
+        playersResetPatch[`slot${idx + 1}`] = {
+          submitted: false,
+          answerData: null,
+          isCorrect: null,
+          boardStep: nextRound - 1
+        };
+      });
+
+      audio.playDrumBeat();
+      await patchHostState(gameState.roomCode, {
+        status: nextStatus,
+        round: nextRound,
+        stage: nextStage
+      }, playersResetPatch);
+    }
+
+    // Проверка ответов Ведущим и начисление баллов (атомарный PATCH)
+    async function revealHostAnswers() {
+      if (!gameState || gameState.status !== 'question') return;
+
+      // Сначала подтягиваем самые свежие ответы из облака, чтобы не пропустить ни одного ученика
+      const fresh = await fetchRoomOnce(gameState.roomCode);
+      if (fresh) gameState = fresh;
+
+      const playersPatch = {};
+      gameState.players.forEach((p, idx) => {
+        const res = evaluateAnswer(gameState.round, gameState.stage, idx, p.answerData);
+        let newScore = p.score;
+        let newStep = p.boardStep;
+        let newR6 = p.r6Percent;
+
+        if (gameState.round < 6) {
+          newScore += res.points;
+          if (res.isCorrect) newStep = gameState.round;
+        } else {
+          newR6 = res.percent;
+          newStep = res.percent === 100 ? 7 : 6;
+        }
+
+        playersPatch[`slot${idx + 1}`] = {
+          isCorrect: res.isCorrect,
+          score: newScore,
+          boardStep: newStep,
+          r6Percent: newR6
+        };
+      });
+
+      if (gameState.round === 6) {
+        // Применяем изменения к локальной копии и сразу вычисляем победителя
+        [0, 1, 2].forEach(idx => Object.assign(gameState.players[idx], playersPatch[`slot${idx + 1}`]));
+        await finalizeWinnerAndSave(playersPatch);
+      } else {
+        audio.playSuccess();
+        await patchHostState(gameState.roomCode, { status: 'reveal' }, playersPatch);
+      }
+    }
+
+    async function finalizeWinnerAndSave(existingPlayersPatch = null) {
+      const playersPatch = existingPlayersPatch || {};
+      const perfect = gameState.players.filter(p => p.r6Percent === 100);
+      let champ = null;
+      let reason = "";
+
+      if (perfect.length === 1) {
+        champ = perfect[0];
+        reason = "АБСОЛЮТНАЯ ПОБЕДА (ВА-БАНК)! Цепочка эволюции собрана на 100%!";
+      } else if (perfect.length > 1) {
+        perfect.sort((a, b) => b.score - a.score);
+        champ = perfect[0];
+        reason = "АБСОЛЮТНАЯ ПОБЕДА (ВА-БАНК 100%) с преимуществом по баллам 1–5 раундов!";
+      } else {
+        const sorted = [...gameState.players].map(p => ({
+          ...p,
+          total: p.score + Math.round(p.r6Percent / 10)
+        })).sort((a, b) => b.total - a.total);
+        champ = gameState.players.find(p => p.index === sorted[0].index);
+        reason = `Победа по сумме баллов (${champ.score} б. + ${Math.round(champ.r6Percent / 10)} бонус за ${champ.r6Percent}% эволюции)!`;
+      }
+
+      const champSlotKey = `slot${champ.index + 1}`;
+      playersPatch[champSlotKey] = Object.assign(playersPatch[champSlotKey] || {}, { boardStep: 7 });
+
+      audio.playVictory();
+      await patchHostState(gameState.roomCode, {
+        status: 'finished',
+        winnerInfo: {
+          playerIndex: champ.index,
+          name: champ.name,
+          reason
+        }
+      }, playersPatch);
+    }
+
+    // =========================================================================
+    // 5. РЕНДЕР ИНТЕРФЕЙСОВ ВЕДУЩЕГО И УЧАСТНИКА
+    // =========================================================================
+    function renderView() {
+      const portalSec = document.getElementById('portal-screen');
+      const hostSec = document.getElementById('host-dashboard');
+      const playerEntrySec = document.getElementById('player-portal-entry');
+      const playerGameSec = document.getElementById('player-game-screen');
+      const rolePill = document.getElementById('role-pill');
+      const switchBtn = document.getElementById('switch-mode-btn');
+
+      portalSec.classList.add('hidden');
+      hostSec.classList.add('hidden');
+      playerEntrySec.classList.add('hidden');
+      playerGameSec.classList.add('hidden');
+
+      if (!session.role || !session.roomCode) {
+        portalSec.classList.remove('hidden');
+        rolePill.classList.add('hidden');
+        switchBtn.classList.add('hidden');
+        return;
+      }
+
+      switchBtn.classList.remove('hidden');
+      rolePill.classList.remove('hidden');
+
+      if (session.role === 'host') {
+        rolePill.textContent = "Режим Ведущего";
+        rolePill.className = "rounded-md bg-amber-500/20 border border-amber-400/50 px-2 py-0.5 text-[10px] font-black uppercase tracking-wider text-amber-300";
+        hostSec.classList.remove('hidden');
+        renderHostDashboard();
+      } else if (session.role === 'player') {
+        rolePill.textContent = "Панель Участника";
+        rolePill.className = "rounded-md bg-emerald-500/20 border border-emerald-400/50 px-2 py-0.5 text-[10px] font-black uppercase tracking-wider text-emerald-300";
+
+        if (!session.joined) {
+          playerEntrySec.classList.remove('hidden');
+          renderPlayerEntryForm();
+        } else {
+          playerGameSec.classList.remove('hidden');
+          renderPlayerArena();
+        }
+      }
+    }
+
+    function renderHostDashboard() {
+      if (!gameState) return;
+      const s = gameState;
+
+      // Плашка статуса облачной / локальной синхронизации в панели ведущего
+      const noticeBar = document.getElementById('host-sync-notice-bar');
+      if (IS_CLOUD_ENABLED) {
+        noticeBar.className = "rounded-2xl border border-emerald-500/50 bg-emerald-950/75 px-4 py-3 text-xs sm:text-sm text-emerald-200 flex items-center justify-between gap-3";
+        noticeBar.innerHTML = `
+          <div class="flex items-center gap-2.5">
+            <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span><strong>Облачная синхронизация Firebase активна</strong> — ученики могут подключаться с любых телефонов, планшетов и компьютеров в реальном времени.</span>
+          </div>
+        `;
+      } else {
+        noticeBar.className = "rounded-2xl border border-amber-500/50 bg-amber-950/75 px-4 py-3 text-xs sm:text-sm text-amber-100 flex items-center justify-between gap-3";
+        noticeBar.innerHTML = `
+          <div class="flex items-center gap-2.5">
+            <span class="text-lg">💡</span>
+            <span><strong>Локальный режим.</strong> Чтобы играть с разных телефонов, вставьте ссылку Firebase Realtime Database в <code class="rounded bg-black/50 px-1.5 py-0.5 font-mono text-amber-300">const FIREBASE_URL</code> в коде файла.</span>
+          </div>
+        `;
+      }
+
+      document.getElementById('host-code-badge').textContent = s.roomCode;
+      document.getElementById('host-code-inline').textContent = s.roomCode;
+      document.getElementById('open-preview-tab-btn').href = buildInviteUrl(s.roomCode, 'player');
+
+      // 3 карточки персональных ссылок для Участника 1, 2, 3
+      const inviteGrid = document.getElementById('host-invite-slots-grid');
+      inviteGrid.innerHTML = s.players.map((p, idx) => {
+        const personalLink = buildInviteUrl(s.roomCode, 'player', idx + 1);
+        return `
+          <div class="rounded-2xl border ${p.connected ? 'border-emerald-500/60 bg-emerald-950/35' : 'border-amber-700/40 bg-black/40'} p-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-xl">${PLAYER_ICONS[idx]}</span>
+                <div>
+                  <div class="text-xs font-extrabold ${PLAYER_COLORS[idx]}">${escapeHtml(p.name)}</div>
+                  <div class="text-[10px] text-stone-400">Слот #${idx + 1} • ${p.connected ? '<span class="text-emerald-400 font-bold">Подключён</span>' : 'Ожидает входа'}</div>
+                </div>
+              </div>
+              <button type="button" data-copy-slot="${idx + 1}" class="copy-slot-link-btn rounded-lg bg-amber-500/20 border border-amber-400/50 px-2.5 py-1.5 text-[11px] font-extrabold text-amber-200 hover:bg-amber-500/35">
+                📋 Ссылка #${idx + 1}
+              </button>
+            </div>
+            <input type="text" readonly value="${personalLink}" class="mt-2 w-full rounded-lg border border-stone-700 bg-stone-950/90 px-2.5 py-1 text-[11px] text-stone-300 select-all focus:outline-none" />
+          </div>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.copy-slot-link-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const slotNum = Number(btn.dataset.copySlot);
+          const link = buildInviteUrl(s.roomCode, 'player', slotNum);
+          copyTextToClipboard(link, `Персональная ссылка для Участника ${slotNum} скопирована!`);
+        });
+      });
+
+      // Кнопки управления раундами
+      const roundPill = document.getElementById('host-round-pill');
+      const stagePill = document.getElementById('host-stage-pill');
+      const titleEl = document.getElementById('host-current-title');
+      const startBtn = document.getElementById('host-start-game-btn');
+      const revealBtn = document.getElementById('host-reveal-btn');
+      const nextBtn = document.getElementById('host-next-stage-btn');
+
+      if (s.status === 'lobby') {
+        roundPill.textContent = "Лобби";
+        stagePill.textContent = "Ожидание подключения участников";
+        titleEl.textContent = "Отправьте ссылки или код ученикам и нажмите «Начать Раунд 1»";
+        startBtn.classList.remove('hidden');
+        revealBtn.classList.add('hidden');
+        nextBtn.classList.add('hidden');
+      } else if (s.status === 'finished') {
+        roundPill.textContent = "Финал";
+        stagePill.textContent = "Партия завершена";
+        titleEl.textContent = `🏆 Победитель Джуманджи: ${s.winnerInfo?.name || ""}`;
+        startBtn.classList.add('hidden');
+        revealBtn.classList.add('hidden');
+        nextBtn.classList.add('hidden');
+      } else {
+        const meta = ROUNDS_META[s.round];
+        roundPill.textContent = `Раунд ${s.round} из 6`;
+        stagePill.textContent = `Этап ${s.stage} из ${meta.stages} • ${s.round === 6 ? 'ВА-БАНК' : '+' + meta.points + ' б.'}`;
+        titleEl.textContent = meta.title;
+        startBtn.classList.add('hidden');
+
+        if (s.status === 'question') {
+          revealBtn.classList.remove('hidden');
+          nextBtn.classList.add('hidden');
+        } else if (s.status === 'reveal') {
+          revealBtn.classList.add('hidden');
+          nextBtn.classList.remove('hidden');
+          if (s.round === 6) nextBtn.textContent = "🏆 Объявить победителя";
+          else if (s.stage >= meta.stages) nextBtn.textContent = `⏭️ Перейти к Раунду ${s.round + 1}`;
+          else nextBtn.textContent = `⏭️ Этап ${s.stage + 1} (Раунд ${s.round})`;
+        }
+      }
+
+      // Игровая тропа Джуманджи
+      const tracksEl = document.getElementById('host-board-tracks');
+      tracksEl.innerHTML = s.players.map((p, idx) => {
+        const step = Math.min(7, Math.max(0, p.boardStep));
+        const cells = [1, 2, 3, 4, 5, 6, 7].map(col => {
+          const isHere = (step === col) || (step === 0 && col === 1 && s.round <= 1);
+          const isCenter = col === 7;
+          return `
+            <div class="flex h-11 items-center justify-center rounded-lg border ${isCenter ? 'border-emerald-500/50 bg-emerald-950/40' : 'border-stone-700/70 bg-black/35'}">
+              ${isHere ? `<span class="token-badge text-2xl drop-shadow">${PLAYER_ICONS[idx]}</span>` : '<span class="h-1.5 w-1.5 rounded-full bg-stone-700"></span>'}
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="rounded-xl border border-amber-800/40 bg-stone-950/65 p-2">
+            <div class="mb-1.5 flex items-center justify-between px-1 text-xs">
+              <div class="flex items-center gap-2">
+                <span>${PLAYER_ICONS[idx]}</span>
+                <span class="font-bold ${PLAYER_COLORS[idx]}">${escapeHtml(p.name)}</span>
+                <span class="rounded px-1.5 py-0.5 text-[10px] ${p.connected ? 'bg-emerald-900/80 text-emerald-300' : 'bg-stone-800 text-stone-400'}">
+                  ${p.connected ? '● В сети' : '○ Не зашёл'}
+                </span>
+              </div>
+              <div class="font-bold text-amber-200">
+                Счёт: <span class="text-base text-white">${p.score}</span> б.
+                ${s.round === 6 && p.submitted ? `<span class="ml-2 rounded bg-emerald-800 px-2 py-0.5 text-emerald-200">Цепочка: ${p.r6Percent}%</span>` : ''}
+              </div>
+            </div>
+            <div class="grid grid-cols-7 gap-2">${cells}</div>
+          </div>
+        `;
+      }).join('');
+
+      // Монитор 3 участников для Ведущего
+      const monitorEl = document.getElementById('host-players-monitor');
+      if (s.status === 'finished' && s.winnerInfo) {
+        const sorted = [...s.players].sort((a, b) => {
+          if (a.r6Percent === 100 && b.r6Percent !== 100) return -1;
+          if (b.r6Percent === 100 && a.r6Percent !== 100) return 1;
+          return (b.score + Math.round(b.r6Percent / 10)) - (a.score + Math.round(a.r6Percent / 10));
+        });
+
+        monitorEl.innerHTML = `
+          <div class="lg:col-span-3 parchment-card rounded-3xl p-6 sm:p-8 text-center">
+            <div class="jumanji-gem mx-auto mb-3 flex h-20 w-20 items-center justify-center rounded-full text-4xl">💎</div>
+            <div class="text-xs font-extrabold uppercase tracking-widest text-emerald-800">Изумруд Джуманджи покорен!</div>
+            <h3 class="font-jumanji mt-2 text-2xl sm:text-4xl text-stone-900">
+              ${PLAYER_ICONS[s.winnerInfo.playerIndex]} ${escapeHtml(s.winnerInfo.name)}
+            </h3>
+            <p class="mt-2 text-base font-bold text-amber-900">${escapeHtml(s.winnerInfo.reason)}</p>
+            <div class="mx-auto mt-6 grid max-w-3xl gap-3 sm:grid-cols-3 text-left">
+              ${sorted.map((pl, rank) => `
+                <div class="rounded-2xl border-2 ${pl.index === s.winnerInfo.playerIndex ? 'border-emerald-600 bg-emerald-50' : 'border-amber-700/40 bg-white/85'} p-4">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-extrabold uppercase text-stone-500">Место #${rank + 1}</span>
+                    <span class="text-2xl">${PLAYER_ICONS[pl.index]}</span>
+                  </div>
+                  <div class="mt-1 text-lg font-extrabold text-stone-900">${escapeHtml(pl.name)}</div>
+                  <div class="mt-2 text-xs text-stone-700">Раунды 1–5: <strong>${pl.score} б.</strong></div>
+                  <div class="text-xs text-emerald-800">Раунд 6 (Эволюция): <strong>${pl.r6Percent}%</strong></div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      monitorEl.innerHTML = s.players.map((p, idx) => {
+        const q = s.round >= 1 ? getQuestionFor(s.round, s.stage, idx) : null;
+        let qBody = `<p class="text-sm text-stone-600 italic">Личный вопрос появится после старта раунда.</p>`;
+
+        if (q) {
+          if (s.round === 1 || s.round === 2 || s.round === 4 || s.round === 5) {
+            const promptText = s.round === 4 ? `${q.animal}: ${q.system}` : (q.prompt || q.riddle);
+            const corrText = q.options[q.correct];
+            const ansText = (p.answerData !== null && q.options[p.answerData]) ? q.options[p.answerData] : "—";
+            qBody = `
+              <div class="space-y-2 text-xs">
+                <div class="rounded-lg bg-amber-950/10 p-2.5 text-stone-800 font-medium">${escapeHtml(promptText)}</div>
+                <div class="rounded-lg border border-emerald-600/40 bg-emerald-50 p-2 text-emerald-950">
+                  <strong>Правильно:</strong> ${escapeHtml(corrText)}
+                </div>
+                <div class="rounded-lg border border-stone-400/50 bg-white/85 p-2 text-stone-900">
+                  <strong>Ответ ученика:</strong> ${escapeHtml(ansText)}
+                </div>
+              </div>
+            `;
+          } else if (s.round === 3) {
+            const corrList = q.correctIndices.map(i => q.options[i]).join(", ");
+            const ansList = Array.isArray(p.answerData) && p.answerData.length ? p.answerData.map(i => q.options[i]).join(", ") : "—";
+            qBody = `
+              <div class="space-y-2 text-xs">
+                <div class="font-bold text-amber-950">Таксон: ${escapeHtml(q.taxon)}</div>
+                <div class="rounded-lg border border-emerald-600/40 bg-emerald-50 p-2 text-emerald-950">
+                  <strong>Эталон:</strong> ${escapeHtml(corrList)}
+                </div>
+                <div class="rounded-lg border border-stone-400/50 bg-white/85 p-2 text-stone-900">
+                  <strong>Отметил ученик:</strong> ${escapeHtml(ansList)}
+                </div>
+              </div>
+            `;
+          } else if (s.round === 6) {
+            qBody = `
+              <div class="space-y-2 text-xs">
+                <div class="font-bold text-amber-950">${escapeHtml(q.title)}</div>
+                <div class="rounded-lg border border-emerald-600/40 bg-emerald-50 p-2.5 text-emerald-950">
+                  <strong>Точность цепочки:</strong> <span class="text-base font-black">${p.submitted ? p.r6Percent + '%' : 'Собирает...'}</span>
+                </div>
+              </div>
+            `;
+          }
+        }
+
+        let badge = `<span class="rounded-full bg-amber-200 px-2.5 py-0.5 text-[11px] font-bold text-amber-900">⏳ Решает</span>`;
+        if (s.status === 'lobby') badge = `<span class="rounded-full bg-stone-200 px-2.5 py-0.5 text-[11px] font-bold text-stone-700">Лобби</span>`;
+        else if (s.status === 'question' && p.submitted) badge = `<span class="rounded-full bg-sky-200 px-2.5 py-0.5 text-[11px] font-bold text-sky-900">✅ Ответил</span>`;
+        else if (s.status === 'reveal') {
+          badge = p.isCorrect
+            ? `<span class="rounded-full bg-emerald-200 px-2.5 py-0.5 text-[11px] font-extrabold text-emerald-900">✔ Верно</span>`
+            : `<span class="rounded-full bg-red-200 px-2.5 py-0.5 text-[11px] font-extrabold text-red-900">✖ Неверно</span>`;
+        }
+
+        return `
+          <div class="parchment-card rounded-2xl p-4">
+            <div class="flex items-center justify-between border-b border-amber-800/20 pb-2.5">
+              <div class="flex items-center gap-2">
+                <span class="text-2xl">${PLAYER_ICONS[idx]}</span>
+                <div>
+                  <div class="text-sm font-extrabold text-stone-900">${escapeHtml(p.name)}</div>
+                  <div class="text-[11px] font-semibold text-stone-600">Участник ${idx + 1} • ${p.score} б.</div>
+                </div>
+              </div>
+              ${badge}
+            </div>
+            <div class="mt-3">${qBody}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderPlayerEntryForm() {
+      document.getElementById('entry-room-code').textContent = session.roomCode;
+      const container = document.getElementById('entry-slot-buttons');
+
+      if (session.preselectedSlot === null) {
+        if (gameState) {
+          const free = gameState.players.find(p => !p.connected);
+          session.preselectedSlot = free ? free.index : 0;
+        } else {
+          session.preselectedSlot = 0;
+        }
+      }
+
+      container.innerHTML = [0, 1, 2].map(idx => {
+        const pInfo = gameState ? gameState.players[idx] : null;
+        const isSelected = session.preselectedSlot === idx;
+        const isTaken = pInfo && pInfo.connected;
+        return `
+          <button type="button" data-entry-slot="${idx}" class="entry-slot-choice rounded-2xl border-2 p-3 text-center transition ${isSelected ? 'border-emerald-700 bg-emerald-100 shadow-md' : 'border-amber-800/40 bg-white/85 hover:border-amber-700'}">
+            <div class="text-2xl">${PLAYER_ICONS[idx]}</div>
+            <div class="mt-1 text-xs font-extrabold text-stone-900">Участник ${idx + 1}</div>
+            <div class="mt-0.5 text-[10px] font-semibold ${isTaken ? 'text-amber-800' : 'text-emerald-700'}">
+              ${isTaken ? `Занят (${escapeHtml(pInfo.name)})` : 'Свободно'}
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.entry-slot-choice').forEach(btn => {
+        btn.addEventListener('click', () => {
+          session.preselectedSlot = Number(btn.dataset.entrySlot);
+          renderPlayerEntryForm();
+        });
+      });
+    }
+
+    function renderPlayerArena() {
+      const idx = session.playerIndex;
+      const arena = document.getElementById('player-question-card');
+      const stageHud = document.getElementById('player-hud-stage');
+
+      document.getElementById('player-hud-icon').textContent = PLAYER_ICONS[idx];
+      document.getElementById('player-hud-slot').textContent = `Участник ${idx + 1}`;
+      document.getElementById('player-hud-room').textContent = session.roomCode;
+
+      if (!gameState) {
+        stageHud.textContent = "Синхронизация...";
+        arena.innerHTML = `
+          <div class="py-10 text-center">
+            <div class="jumanji-gem mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full text-2xl">⏳</div>
+            <h3 class="font-jumanji text-xl text-stone-900">Подключение к комнате #${session.roomCode}...</h3>
+            <p class="mt-2 text-sm text-stone-700">Ожидаем данные от Ведущего...</p>
+          </div>
+        `;
+        return;
+      }
+
+      const s = gameState;
+      const p = s.players[idx];
+      document.getElementById('player-hud-name').textContent = p.name;
+      document.getElementById('player-hud-score').textContent = p.score;
+
+      if (s.status === 'lobby') {
+        stageHud.textContent = "Ожидание старта";
+        arena.innerHTML = `
+          <div class="py-10 text-center">
+            <div class="jumanji-gem mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full text-3xl">🌿</div>
+            <h3 class="font-jumanji text-2xl text-stone-900">Вы в игре, ${escapeHtml(p.name)}!</h3>
+            <p class="mx-auto mt-2 max-w-md text-sm text-stone-700">
+              Вы заняли слот <strong>${PLAYER_LABELS[idx]}</strong>. Ожидайте, когда Ведущий запустит Раунд 1.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      if (s.status === 'finished' && s.winnerInfo) {
+        stageHud.textContent = "Финал";
+        const isChamp = s.winnerInfo.playerIndex === idx;
+        arena.innerHTML = `
+          <div class="py-6 text-center">
+            <div class="jumanji-gem mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-full text-4xl">${isChamp ? '🏆' : '💎'}</div>
+            <div class="text-xs font-extrabold uppercase tracking-widest text-emerald-800">Игра завершена</div>
+            <h3 class="font-jumanji mt-2 text-2xl sm:text-3xl text-stone-900">
+              ${isChamp ? 'ПОЗДРАВЛЯЕМ! ВЫ ПОБЕДИТЕЛЬ ДЖУМАНДЖИ!' : `Победитель: ${escapeHtml(s.winnerInfo.name)}`}
+            </h3>
+            <p class="mt-2 text-sm font-bold text-amber-900">${escapeHtml(s.winnerInfo.reason)}</p>
+            <div class="mx-auto mt-5 max-w-sm rounded-2xl border border-amber-700/40 bg-white/85 p-4 text-sm text-stone-800">
+              <div>Ваши баллы (Раунды 1–5): <strong>${p.score}</strong></div>
+              <div class="mt-1">Точность Древа Эволюции (Раунд 6): <strong>${p.r6Percent}%</strong></div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const meta = ROUNDS_META[s.round];
+      stageHud.textContent = `Раунд ${s.round}/6 • Этап ${s.stage}/${meta.stages}`;
+      const q = getQuestionFor(s.round, s.stage, idx);
+      const rKey = `${s.round}-${s.stage}-${idx}`;
+
+      if (localStudentDraft.roundKey !== rKey) {
+        localStudentDraft = {
+          roundKey: rKey,
+          singleChoice: null,
+          multiChoice: [],
+          orderList: s.round === 6 ? [...q.initialShuffled] : []
+        };
+      }
+
+      const locked = p.submitted || s.status === 'reveal';
+
+      let html = `
+        <div class="mb-5 border-b-2 border-amber-800/20 pb-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="rounded-lg bg-amber-900 px-3 py-1 text-xs font-bold uppercase text-amber-100">${meta.title}</span>
+            <span class="rounded-lg bg-emerald-900/15 px-3 py-1 text-xs font-extrabold text-emerald-900">
+              ${s.round === 6 ? '🔥 ВА-БАНК (100% = Победа)' : `Цена этапа: +${meta.points} б.`}
+            </span>
+          </div>
+          <p class="mt-2 text-xs font-semibold text-stone-600">${meta.desc}</p>
+        </div>
+      `;
+
+      if (s.round === 1 || s.round === 2 || s.round === 4 || s.round === 5) {
+        const qText = s.round === 4 ? `Животное: ${q.animal}\nСистема органов: ${q.system}` : (q.prompt || q.riddle);
+        html += `
+          <div class="mb-5 rounded-2xl border border-amber-800/30 bg-white/80 p-4 text-base font-bold leading-relaxed text-stone-900 whitespace-pre-line">
+            ${escapeHtml(qText)}
+          </div>
+          <div class="space-y-3">
+            ${q.options.map((opt, optIdx) => {
+              const selected = locked ? p.answerData : localStudentDraft.singleChoice;
+              let style = "border-amber-800/45 bg-white/85 text-stone-900 hover:border-amber-600";
+              if (selected === optIdx) style = "border-emerald-700 bg-amber-100 ring-2 ring-emerald-500/40";
+              if (s.status === 'reveal') {
+                if (optIdx === q.correct) style = "border-emerald-600 bg-emerald-100 text-emerald-950 font-extrabold";
+                else if (selected === optIdx && optIdx !== q.correct) style = "border-red-600 bg-red-100 text-red-950";
+              }
+              return `
+                <button type="button" ${locked ? 'disabled' : ''} data-single-idx="${optIdx}" class="p-single-btn w-full rounded-xl border-2 ${style} p-3.5 text-left text-sm font-semibold flex items-center gap-3 transition">
+                  <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-amber-900/15 text-xs font-extrabold">${['А', 'Б', 'В', 'Г'][optIdx]}</span>
+                  <span>${escapeHtml(opt)}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else if (s.round === 3) {
+        const activeList = locked ? (Array.isArray(p.answerData) ? p.answerData : []) : localStudentDraft.multiChoice;
+        html += `
+          <div class="mb-5 rounded-2xl border border-amber-800/30 bg-white/80 p-4">
+            <div class="text-xs font-bold uppercase text-amber-800">Таксон:</div>
+            <div class="mt-1 text-xl font-extrabold text-stone-900">${escapeHtml(q.taxon)}</div>
+            <div class="mt-1 text-xs font-semibold text-stone-600">${escapeHtml(q.instruction)}</div>
+          </div>
+          <div class="grid gap-2.5 sm:grid-cols-2">
+            ${q.options.map((opt, optIdx) => {
+              const checked = activeList.includes(optIdx);
+              let style = checked ? "border-emerald-700 bg-amber-100 ring-2 ring-emerald-500/40" : "border-amber-800/45 bg-white/85";
+              if (s.status === 'reveal') {
+                const isCorr = q.correctIndices.includes(optIdx);
+                if (isCorr) style = "border-emerald-600 bg-emerald-100 text-emerald-950";
+                else if (checked && !isCorr) style = "border-red-600 bg-red-100 text-red-950";
+              }
+              return `
+                <button type="button" ${locked ? 'disabled' : ''} data-multi-idx="${optIdx}" class="p-multi-btn rounded-xl border-2 ${style} p-3.5 text-left text-sm font-bold text-stone-900 flex items-center gap-3 transition">
+                  <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded border-2 ${checked ? 'border-emerald-700 bg-emerald-600 text-white' : 'border-stone-500 bg-white'} text-xs">
+                    ${checked ? '✓' : ''}
+                  </span>
+                  <span>${escapeHtml(opt)}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else if (s.round === 6) {
+        const list = locked && Array.isArray(p.answerData) ? p.answerData : localStudentDraft.orderList;
+        html += `
+          <div class="mb-4 rounded-2xl border border-emerald-700/40 bg-emerald-950/10 p-4">
+            <div class="text-lg font-extrabold text-stone-900">${escapeHtml(q.title)}</div>
+            <p class="mt-1 text-xs font-semibold text-stone-700">${escapeHtml(q.instruction)}</p>
+          </div>
+          <div class="space-y-2">
+            ${list.map((itemText, pos) => {
+              let rowStyle = "border-amber-800/40 bg-white/90 text-stone-900";
+              if (s.status === 'reveal' || p.submitted) {
+                rowStyle = q.correctOrder[pos] === itemText
+                  ? "border-emerald-600 bg-emerald-100 text-emerald-950"
+                  : "border-red-500 bg-red-100 text-red-950";
+              }
+              return `
+                <div class="flex items-center justify-between gap-2 rounded-xl border-2 ${rowStyle} p-3 shadow-sm">
+                  <div class="flex items-center gap-3">
+                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-stone-900 text-xs font-black text-amber-300">${pos + 1}</span>
+                    <span class="text-sm font-bold">${escapeHtml(itemText)}</span>
+                  </div>
+                  ${!locked ? `
+                    <div class="flex shrink-0 items-center gap-1">
+                      <button type="button" data-up="${pos}" ${pos === 0 ? 'disabled' : ''} class="p-order-btn rounded-lg border border-stone-400 bg-stone-100 px-2.5 py-1 text-xs font-black text-stone-800 hover:bg-amber-200 disabled:opacity-30">▲</button>
+                      <button type="button" data-down="${pos}" ${pos === list.length - 1 ? 'disabled' : ''} class="p-order-btn rounded-lg border border-stone-400 bg-stone-100 px-2.5 py-1 text-xs font-black text-stone-800 hover:bg-amber-200 disabled:opacity-30">▼</button>
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      if (!locked) {
+        html += `
+          <div class="mt-6">
+            <button id="p-submit-answer-btn" class="btn-emerald w-full rounded-xl py-3.5 text-base font-extrabold shadow-lg">
+              ${s.round === 6 ? '🔥 Завершить ритуал Джуманджи (Проверить цепочку)' : '✅ Отправить ответ Ведущему'}
+            </button>
+          </div>
+        `;
+      } else if (s.status === 'question' && p.submitted) {
+        html += `
+          <div class="mt-6 rounded-2xl border-2 border-sky-500/50 bg-sky-50 p-4 text-center">
+            <div class="text-sm font-extrabold text-sky-950">Ваш ответ принят! Ожидаем остальных участников и Ведущего...</div>
+            ${s.round === 6 ? `<div class="mt-1 text-base font-black text-emerald-800">Точность вашей цепочки: ${p.r6Percent}%</div>` : ''}
+          </div>
+        `;
+      } else if (s.status === 'reveal') {
+        html += `
+          <div class="mt-6 rounded-2xl border-2 ${p.isCorrect ? 'border-emerald-600 bg-emerald-100 text-emerald-950' : 'border-red-500 bg-red-100 text-red-950'} p-4">
+            <div class="text-base font-extrabold">
+              ${s.round === 6
+                ? `Результат финала: цепочка верна на ${p.r6Percent}%!`
+                : (p.isCorrect ? `🎉 Верно! +${meta.points} балл(а)` : '❌ Неверный ответ')}
+            </div>
+            ${q.explanation ? `<p class="mt-1.5 text-xs font-medium leading-relaxed">${escapeHtml(q.explanation)}</p>` : ''}
+          </div>
+        `;
+      }
+
+      arena.innerHTML = html;
+      bindPlayerArenaEvents();
+    }
+
+    function bindPlayerArenaEvents() {
+      document.querySelectorAll('.p-single-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          localStudentDraft.singleChoice = Number(btn.dataset.singleIdx);
+          renderPlayerArena();
+        });
+      });
+
+      document.querySelectorAll('.p-multi-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const val = Number(btn.dataset.multiIdx);
+          const list = localStudentDraft.multiChoice;
+          const pos = list.indexOf(val);
+          if (pos === -1) list.push(val);
+          else list.splice(pos, 1);
+          renderPlayerArena();
+        });
+      });
+
+      document.querySelectorAll('.p-order-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const arr = localStudentDraft.orderList;
+          if (btn.dataset.up !== undefined) {
+            const i = Number(btn.dataset.up);
+            if (i > 0) [arr[i - 1], arr[i]] = [arr[i], arr[i - 1]];
+          } else if (btn.dataset.down !== undefined) {
+            const i = Number(btn.dataset.down);
+            if (i < arr.length - 1) [arr[i + 1], arr[i]] = [arr[i], arr[i + 1]];
+          }
+          renderPlayerArena();
+        });
+      });
+
+      const subBtn = document.getElementById('p-submit-answer-btn');
+      if (subBtn) {
+        subBtn.addEventListener('click', async () => {
+          const r = gameState.round;
+          let payload = null;
+          if (r === 1 || r === 2 || r === 4 || r === 5) {
+            if (localStudentDraft.singleChoice === null) {
+              showToast("Выберите один из вариантов ответа!", "⚠️");
+              return;
+            }
+            payload = localStudentDraft.singleChoice;
+          } else if (r === 3) {
+            if (localStudentDraft.multiChoice.length === 0) {
+              showToast("Выберите хотя бы один вариант!", "⚠️");
+              return;
+            }
+            payload = [...localStudentDraft.multiChoice];
+          } else if (r === 6) {
+            payload = [...localStudentDraft.orderList];
+          }
+
+          const slotPatch = {
+            submitted: true,
+            answerData: payload
+          };
+          if (r === 6) {
+            const res = evaluateAnswer(6, 1, session.playerIndex, payload);
+            slotPatch.r6Percent = res.percent;
+            slotPatch.isCorrect = res.isCorrect;
+          }
+
+          await patchPlayerSlot(session.roomCode, session.playerIndex, slotPatch);
+          audio.playDrumBeat();
+          showToast("Ответ отправлен Ведущему!", "🌿");
+        });
+      }
+    }
+
+    // =========================================================================
+    // 6. ОБРАБОТЧИКИ КНОПОК ПОРТАЛА, ВЕДУЩЕГО И УЧАСТНИКА
+    // =========================================================================
+    let portalSelectedSlot = 0;
+    document.querySelectorAll('.portal-slot-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        portalSelectedSlot = Number(btn.dataset.slot);
+        document.querySelectorAll('.portal-slot-btn').forEach(b => {
+          b.classList.remove('border-emerald-700', 'bg-emerald-100');
+          b.classList.add('border-amber-800/40', 'bg-white/80');
+        });
+        btn.classList.remove('border-amber-800/40', 'bg-white/80');
+        btn.classList.add('border-emerald-700', 'bg-emerald-100');
+      });
+    });
+
+    // Создать комнату Ведущего
+    document.getElementById('create-host-room-btn').addEventListener('click', async () => {
+      const code = String(Math.floor(1000 + Math.random() * 9000));
+      const names = [
+        document.getElementById('init-p1').value,
+        document.getElementById('init-p2').value,
+        document.getElementById('init-p3').value
+      ];
+
+      session.role = 'host';
+      session.roomCode = code;
+      updateBrowserUrl(code, 'host');
+
+      const rawNode = createInitialRoomStructure(code, names);
+      await writeFullRoom(code, rawNode);
+      startRoomSync(code);
+      audio.playDrumBeat();
+      showToast(`Комната #${code} создана!`, "👑");
+    });
+
+    // Вернуться в комнату Ведущего по коду
+    document.getElementById('host-rejoin-btn').addEventListener('click', async () => {
+      const code = document.getElementById('host-rejoin-code').value.trim().toUpperCase();
+      if (code.length !== 4) {
+        showToast("Введите 4-значный код комнаты", "⚠️");
+        return;
+      }
+      const existing = await fetchRoomOnce(code);
+      if (!existing) {
+        showToast("Комната не найдена", "❌");
+        return;
+      }
+      session.role = 'host';
+      session.roomCode = code;
+      gameState = existing;
+      updateBrowserUrl(code, 'host');
+      startRoomSync(code);
+      renderView();
+    });
+
+    // Быстрое подключение по коду 4 цифры со стартового экрана для ученика
+    document.getElementById('portal-join-player-btn').addEventListener('click', async () => {
+      const code = document.getElementById('portal-player-code').value.trim().toUpperCase();
+      if (code.length !== 4) {
+        showToast("Введите 4-значный код комнаты!", "⚠️");
+        return;
+      }
+      const nameVal = document.getElementById('portal-player-name').value.trim();
+      await completePlayerJoin(code, portalSelectedSlot, nameVal);
+    });
+
+    // Вход Ученика со страницы приглашения (?room=XXXX&role=player)
+    document.getElementById('confirm-player-join-btn').addEventListener('click', async () => {
+      const slotIdx = session.preselectedSlot !== null ? session.preselectedSlot : 0;
+      const nameVal = document.getElementById('entry-student-name').value.trim();
+      await completePlayerJoin(session.roomCode, slotIdx, nameVal);
+    });
+
+    async function completePlayerJoin(code, slotIdx, customName) {
+      const existing = await fetchRoomOnce(code);
+      if (!existing && IS_CLOUD_ENABLED) {
+        showToast(`Комната #${code} не найдена в базе! Проверьте код.`, "❌");
+        return;
+      }
+
+      session.role = 'player';
+      session.roomCode = code;
+      session.playerIndex = slotIdx;
+      session.joined = true;
+      updateBrowserUrl(code, 'player', slotIdx + 1);
+
+      if (existing) {
+        gameState = existing;
+      } else {
+        // Резервная инициализация для локального режима
+        gameState = normalizeRoomNode(code, createInitialRoomStructure(code, ["Ученик 1", "Ученик 2", "Ученик 3"]));
+      }
+
+      const slotPatch = { connected: true };
+      if (customName) slotPatch.name = customName;
+
+      await patchPlayerSlot(code, slotIdx, slotPatch);
+      startRoomSync(code);
+      audio.playDrumBeat();
+      renderView();
+    }
+
+    // Копирование общей ссылки для учеников
+    document.getElementById('copy-general-invite-btn').addEventListener('click', () => {
+      if (!session.roomCode) return;
+      const link = buildInviteUrl(session.roomCode, 'player');
+      copyTextToClipboard(link, "Общая ссылка для учеников скопирована!");
+    });
+
+    // Кнопки хода игры Ведущего
+    document.getElementById('host-start-game-btn').addEventListener('click', advanceHostStage);
+    document.getElementById('host-reveal-btn').addEventListener('click', revealHostAnswers);
+    document.getElementById('host-next-stage-btn').addEventListener('click', advanceHostStage);
+
+    // Модальное окно сброса
+    const resetModal = document.getElementById('reset-modal');
+    document.getElementById('host-open-reset-btn').addEventListener('click', () => {
+      resetModal.classList.remove('hidden');
+      resetModal.classList.add('flex');
+    });
+    document.getElementById('cancel-reset-btn').addEventListener('click', () => {
+      resetModal.classList.add('hidden');
+      resetModal.classList.remove('flex');
+    });
+    document.getElementById('confirm-reset-btn').addEventListener('click', async () => {
+      resetModal.classList.add('hidden');
+      resetModal.classList.remove('flex');
+      if (!gameState) return;
+      const names = gameState.players.map(p => p.name);
+      const connectedFlags = gameState.players.map(p => p.connected);
+      const rawFresh = createInitialRoomStructure(gameState.roomCode, names);
+      [0, 1, 2].forEach(idx => {
+        rawFresh.players[`slot${idx + 1}`].connected = connectedFlags[idx];
+      });
+      await writeFullRoom(gameState.roomCode, rawFresh);
+      showToast("Партия сброшена!", "🔄");
+    });
+
+    // Возврат на стартовый экран
+    document.getElementById('switch-mode-btn').addEventListener('click', () => {
+      stopRoomSync();
+      session = { role: null, roomCode: null, playerIndex: null, preselectedSlot: null, joined: false, eventSource: null, pollTimer: null };
+      gameState = null;
+      try {
+        window.history.replaceState({}, '', window.location.href.split('?')[0].split('#')[0]);
+      } catch (e) {}
+      renderView();
+    });
+
+    // Переключение звука
+    document.getElementById('sound-toggle-btn').addEventListener('click', (e) => {
+      audio.enabled = !audio.enabled;
+      e.target.textContent = audio.enabled ? "🔊 Звук" : "🔇 Без звука";
+      if (audio.enabled) audio.playDrumBeat();
+    });
+
+    function showToast(text, icon = "🌿") {
+      const banner = document.getElementById('toast-banner');
+      document.getElementById('toast-text').textContent = text;
+      document.getElementById('toast-icon').textContent = icon;
+      banner.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => banner.classList.add('hidden'), 3200);
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // =========================================================================
+    // 7. АВТОМАТИЧЕСКАЯ ИНИЦИАЛИЗАЦИЯ ПРИ ЗАГРУЗКЕ СТРАНИЦЫ
+    // =========================================================================
+    async function bootstrapApp() {
+      updateTopSyncIndicator();
+
+      const params = new URLSearchParams(window.location.search);
+      const roomParam = (params.get('room') || '').trim().toUpperCase();
+      const roleParam = (params.get('role') || '').trim().toLowerCase();
+      const slotParam = params.get('slot');
+
+      if (roomParam.length === 4 && roleParam === 'host') {
+        session.role = 'host';
+        session.roomCode = roomParam;
+        const existing = await fetchRoomOnce(roomParam);
+        if (existing) {
+          gameState = existing;
+        } else {
+          const rawNew = createInitialRoomStructure(roomParam, ["Ученик 1", "Ученик 2", "Ученик 3"]);
+          await writeFullRoom(roomParam, rawNew);
+        }
+        startRoomSync(roomParam);
+        renderView();
+        return;
+      }
+
+      if (roomParam.length === 4 && roleParam === 'player') {
+        session.role = 'player';
+        session.roomCode = roomParam;
+        if (slotParam && ['1', '2', '3'].includes(slotParam)) {
+          session.preselectedSlot = Number(slotParam) - 1;
+        }
+        const existing = await fetchRoomOnce(roomParam);
+        if (existing) gameState = existing;
+        startRoomSync(roomParam);
+        renderView();
+        return;
+      }
+
+      renderView();
+    }
+
+    bootstrapApp();
+  </script>
+</body>
+</html>
